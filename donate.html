@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' cdn.jsdelivr.net; img-src 'self' data:; font-src 'self' cdn.jsdelivr.net" />
+  <title>Donate &amp; Become a Donor | Haven of Hope Foundation Uganda</title>
+  <meta name="description" content="Donate to Haven of Hope Foundation Uganda or register as a donor/partner. Your support changes lives.">
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"/>
+  <style>
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+    .revealed { opacity: 1; transform: translateY(0); }
+    .donate-tabs { display:flex; gap:5px; background:var(--light-gray); border-radius:10px; padding:5px; margin-bottom:35px; }
+    .donate-tab-btn { flex:1; padding:12px; border:none; background:transparent; border-radius:8px; font-weight:600; font-size:0.92rem; cursor:pointer; transition:var(--transition); color:#666; }
+    .donate-tab-btn.active { background:white; color:var(--green-dark); box-shadow:0 2px 10px rgba(0,0,0,0.08); }
+    .donate-tab-panel { display:none; }
+    .donate-tab-panel.active { display:block; }
+    .confirmation-section { background:linear-gradient(135deg,var(--green-dark),var(--green)); color:white; border-radius:12px; padding:40px; margin-top:20px; text-align:center; display:none; }
+    .confirmation-section.show { display:block; }
+    .confirmation-section .check { font-size:4rem; margin-bottom:18px; }
+    .doc-preview { background:white; border:2px solid var(--mid-gray); border-radius:10px; padding:30px; margin-top:20px; }
+    .doc-preview h3 { text-align:center; color:var(--green-dark); margin-bottom:10px; }
+    .doc-preview .doc-header { text-align:center; margin-bottom:20px; border-bottom:2px solid var(--mid-gray); padding-bottom:15px; }
+    .doc-preview .doc-header img { display:block; margin:0 auto 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .doc-preview .doc-header p { color:#666; font-size:0.85rem; text-align:center; }
+    .doc-preview .doc-body { font-size:0.88rem; color:#555; line-height:1.8; }
+    .why-donate { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-bottom:40px; }
+    .why-card { background:white; border-radius:10px; padding:24px; text-align:center; box-shadow:var(--shadow); border-bottom:3px solid var(--green); }
+    .why-card:nth-child(2) { border-bottom-color:var(--red); }
+    .why-card .icon { font-size:2rem; margin-bottom:12px; }
+    .why-card h3 { font-size:0.95rem; color:var(--green-dark); margin-bottom:8px; }
+    .why-card:nth-child(2) h3 { color:var(--red-dark); }
+    .why-card p { font-size:0.83rem; color:#666; }
+    @media(max-width:768px) { .why-donate { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav class="navbar">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><img src="IMAGES/havenlogo.jpeg" alt="Haven of Hope Foundation Logo" style="width:100%; height:100%; border-radius:50%; object-fit:cover;"></div>
+        <div class="logo-text"><h1>Haven of Hope Foundation</h1><span>Caring Today, Empowering Tomorrow</span></div>
+      </a>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="programs.html">Our Programs</a></li>
+        <li><a href="register-child.html">Register a Child</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="donate.html" class="btn-donate active">Donate Now ❤️</a></li>        <li><a href="admin/login.html">Admin Login</a></li>      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero" style="background:linear-gradient(135deg,var(--red-dark),var(--red));">
+  <div class="container">
+    <h1>Donate &amp; Support Us</h1>
+    <p>Your generosity transforms lives. Register as a donor or make a donation today.</p>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> <span>›</span> <span>Donate</span>
+    </div>
+  </div>
+</section>
+
+<section style="padding:80px 0;background:var(--light-gray);">
+  <div class="container">
+    <!-- WHY DONATE -->
+    <div class="why-donate reveal">
+      <div class="why-card">
+        <div class="icon"></div>
+        <h3>Change a Life</h3>
+        <p>Every shilling or dollar donated directly reaches a vulnerable child through our care, education or health programs.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon"></div>
+        <h3>100% Transparent</h3>
+        <p>We provide full financial reporting to every donor. Your contribution is tracked and accounted for with integrity.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon"></div>
+        <h3>Lasting Impact</h3>
+        <p>Our programs build long-term change, not just short-term relief. Your support creates lasting transformation.</p>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="form-wrapper reveal">
+      <div class="form-header">
+        <img src="IMAGES/havenlogo.jpeg" alt="Haven of Hope Foundation Logo" style="width:80px; height:80px; border-radius:50%; object-fit:cover; display:block; margin:0 auto 20px;">
+        <h2> Support Haven of Hope Foundation Uganda</h2>
+        <p>Choose how you'd like to contribute one-time donation, register as a donor, or become an official partner.</p>
+      </div>
+      <div class="form-body">
+        <div class="donate-tabs">
+          <button class="donate-tab-btn active" onclick="switchTab('donation')"> Make a Donation</button>
+          <button class="donate-tab-btn" onclick="switchTab('donor-reg')"> Donor Registration</button>
+          <button class="donate-tab-btn" onclick="switchTab('partnership')"> Partnership Form</button>
+        </div>
+
+        <!-- TAB 1: DONATION -->
+        <div class="donate-tab-panel active" id="tab-donation">
+          <div id="donationAlert" class="alert"></div>
+          <h3 style="color:var(--green-dark);margin-bottom:6px;">Donor Commitment &amp; Support Form</h3>
+          <p style="color:#666;font-size:0.88rem;margin-bottom:22px;">Fill out your information and commitment details below.</p>
+
+          <div class="form-section-title">1. Donor Information</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name / Organization <span style="color:red">*</span></label>
+              <input type="text" id="d_name" placeholder="Your name or organization" required/>
+            </div>
+            <div class="form-group">
+              <label>Contact Person (if organization)</label>
+              <input type="text" id="d_contact_person" placeholder="Contact person name"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Phone Number <span style="color:red">*</span></label>
+              <input type="tel" id="d_phone" placeholder="+256 700 000 000" required/>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="d_email" placeholder="your@email.com"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Physical Address</label>
+            <input type="text" id="d_address" placeholder="Your physical address"/>
+          </div>
+
+          <div class="form-section-title">2. Type of Support</div>
+          <div class="form-group">
+            <div class="checkbox-group" style="display:flex;flex-direction:column;gap:12px;">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="d_financial" value="Financial Donation"/>Financial Donation</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="d_inkind" value="In-kind Donation"/>In-kind Donation (goods/materials)</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="d_partner" value="Partnership/Sponsorship"/>Partnership / Sponsorship</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="d_volunteer" value="Volunteer"/>Volunteer Support</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="d_other_type" value="Other"/> Other: <input type="text" id="d_other_type_text" placeholder="Specify..." style="width:180px;margin-left:8px;padding:4px 8px;border:1px solid #ddd;border-radius:4px;"/></label>
+            </div>
+          </div>
+
+          <div class="form-section-title">3. Donation Details</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Amount (UGX / USD)</label>
+              <input type="text" id="d_amount" placeholder="e.g. UGX 50,000 or USD 20"/>
+            </div>
+            <div class="form-group">
+              <label>If in-kind, specify items</label>
+              <input type="text" id="d_inkind_items" placeholder="e.g. Books, clothes, food"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Purpose</label>
+            <div class="radio-group" style="display:flex;flex-direction:column;gap:12px;">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="radio" name="d_purpose" value="General Support" checked/> General Support</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="radio" name="d_purpose" value="Education Programs"/>Education Programs</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="radio" name="d_purpose" value="Health Initiatives"/>Health Initiatives</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="radio" name="d_purpose" value="Community Development"/>Community Development</label>
+            </div>
+            <input type="text" id="d_purpose_other" placeholder="Other purpose (specify)..." style="margin-top:10px;"/>
+          </div>
+
+          <div class="form-section-title">4. Mode of Contribution</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Frequency</label>
+              <div class="radio-group" style="display:flex;flex-direction:column;gap:12px;">
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="radio" name="d_frequency" value="One-time" checked/>One-time</label>
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="radio" name="d_frequency" value="Monthly"/>Monthly</label>
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="radio" name="d_frequency" value="Quarterly"/>Quarterly</label>
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="radio" name="d_frequency" value="Annual"/>Annual</label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Preferred Payment Method</label>
+              <div class="radio-group" style="display:flex;flex-direction:column;gap:12px;">
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="radio" name="d_payment" value="Bank Transfer"/>Bank Transfer</label>
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="radio" name="d_payment" value="Mobile Money"/>Mobile Money</label>
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="radio" name="d_payment" value="Cash"/>Cash</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section-title">5. Recognition Preference</div>
+          <div class="form-group">
+            <div class="radio-group" style="display:flex;flex-direction:column;gap:12px;">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="radio" name="d_recognition" value="Anonymous"/>Remain Anonymous</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="radio" name="d_recognition" value="Public"/>Acknowledge Publicly</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Additional Comments</label>
+            <textarea id="d_comments" rows="3" placeholder="Any additional comments or information..."></textarea>
+          </div>
+
+          <div class="form-section-title">6. Declaration</div>
+          <div class="form-group">
+            <label style="display:flex;align-items:flex-start;gap:10px;font-weight:400;">
+              <input type="checkbox" id="d_declaration" required style="margin-top:3px;"/>
+              I/We confirm our willingness to support Haven of Hope Foundation Uganda as indicated above.
+            </label>
+          </div>
+
+          <div class="form-submit">
+            <button type="button" class="btn btn-primary" onclick="submitDonationForm()" style="padding:14px 50px;">
+              <i class="fas fa-donate"></i> Submit Donation Commitment
+            </button>
+            <p class="form-note">All information is kept strictly confidential and used only for foundation records.</p>
+          </div>
+        </div>
+
+        <!-- TAB 2: DONOR REGISTRATION -->
+        <div class="donate-tab-panel" id="tab-donor-reg" id="donor-register">
+          <div id="donorRegAlert" class="alert"></div>
+          <h3 style="color:var(--green-dark);margin-bottom:6px;">Donor Registration &amp; Participation Form</h3>
+          <p style="color:#666;font-size:0.88rem;margin-bottom:22px;">Register officially as a donor in our network.</p>
+
+          <div class="form-section-title">1. Donor Information</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name / Organization <span style="color:red">*</span></label>
+              <input type="text" id="dr_name" placeholder="Full name or organization" required/>
+            </div>
+            <div class="form-group">
+              <label>Contact Person (if organization)</label>
+              <input type="text" id="dr_contact_person" placeholder="Contact person name"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Phone Number <span style="color:red">*</span></label>
+              <input type="tel" id="dr_phone" placeholder="+256 700 000 000" required/>
+            </div>
+            <div class="form-group">
+              <label>Email Address <span style="color:red">*</span></label>
+              <input type="email" id="dr_email" placeholder="your@email.com" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Physical Address</label>
+            <input type="text" id="dr_address" placeholder="Your physical address"/>
+          </div>
+
+          <div class="form-section-title">2. Become a Partner/Sponsor</div>
+          <div class="form-group">
+            <div class="checkbox-group" style="display:flex;flex-direction:column;gap:12px;">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="dr_financial_sponsor"/>Financial Sponsor</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="dr_inkind_support"/>In-kind Support (goods/services)</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="dr_volunteer_reg"/>Volunteer</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="dr_corporate"/>Corporate / Community Partner</label>
+            </div>
+          </div>
+
+          <div class="form-section-title">3. Participation Details</div>
+          <div class="form-group">
+            <label>Preferred Area of Support</label>
+            <div class="checkbox-group" style="display:flex;flex-direction:column;gap:12px;">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="dr_area_general"/>General Foundation Support</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="dr_area_education"/>Education Programs</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="dr_area_health"/>Health Initiatives</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="dr_area_community"/>Community Development</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="dr_area_events"/>Events &amp; Activities</label>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Mode of Participation</label>
+              <div class="radio-group" style="display:flex;flex-direction:column;gap:12px;">
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="radio" name="dr_mode" value="One-time"/>One-time</label>
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="radio" name="dr_mode" value="Regular"/>Regular / Ongoing</label>
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="radio" name="dr_mode" value="Event-based"/>Event-based</label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Preferred Engagement Method</label>
+              <div class="radio-group">
+                <label><input type="radio" name="dr_engagement" value="Bank Transfer"/>Bank Transfer</label>
+                <label><input type="radio" name="dr_engagement" value="Mobile Money"/>Mobile Money</label>
+                <label><input type="radio" name="dr_engagement" value="Cash"/>Cash</label>
+                <label><input type="radio" name="dr_engagement" value="Volunteer"/>Volunteer / In-kind</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section-title">4. Recognition Preference</div>
+          <div class="form-group">
+            <div class="radio-group">
+              <label><input type="radio" name="dr_recognition" value="Anonymous"/>Remain Anonymous</label>
+              <label><input type="radio" name="dr_recognition" value="Public"/>Acknowledge Publicly</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Additional Comments or Concerns</label>
+            <textarea id="dr_comments" rows="3" placeholder="Any comments or concerns..."></textarea>
+          </div>
+
+          <div class="form-section-title">5. Declaration</div>
+          <div class="form-group">
+            <label style="display:flex;align-items:flex-start;gap:10px;font-weight:400;">
+              <input type="checkbox" id="dr_declaration" required style="margin-top:3px;"/>
+              I/We confirm our willingness to participate and support Haven of Hope Foundation Uganda and agree to become 
+              part of its network of donors, sponsors, and supporters.
+            </label>
+          </div>
+
+          <div class="form-submit">
+            <button type="button" class="btn btn-green" onclick="submitDonorReg()">
+              <i class="fas fa-user-plus"></i> Register as Donor
+            </button>
+            <p class="form-note">THIS INFORMATION WILL BE KEPT CONFIDENTIAL</p>
+          </div>
+        </div>
+
+        <!-- TAB 3: PARTNERSHIP -->
+        <div class="donate-tab-panel" id="tab-partnership">
+          <div id="partnershipAlert" class="alert"></div>
+          <h3 style="color:var(--green-dark);margin-bottom:6px;">Official Donor / Sponsor Partnership Form</h3>
+          <p style="color:#666;font-size:0.88rem;margin-bottom:22px;">Apply to become an official partner of Haven of Hope
+             Foundation Uganda.</p>
+
+          <div class="form-section-title">1. Organization/Individual Information</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name / Organization <span style="color:red">*</span></label>
+              <input type="text" id="p_name" placeholder="Name or organization" required/>
+            </div>
+            <div class="form-group">
+              <label>Registration Number (if applicable)</label>
+              <input type="text" id="p_reg_number" placeholder="Organization registration number"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Contact Person <span style="color:red">*</span></label>
+              <input type="text" id="p_contact_person" placeholder="Contact person name" required/>
+            </div>
+            <div class="form-group">
+              <label>Phone Number <span style="color:red">*</span></label>
+              <input type="tel" id="p_phone" placeholder="+256 700 000 000" required/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email Address <span style="color:red">*</span></label>
+              <input type="email" id="p_email" placeholder="your@email.com" required/>
+            </div>
+            <div class="form-group">
+              <label>Physical Address</label>
+              <input type="text" id="p_address" placeholder="Address"/>
+            </div>
+          </div>
+
+          <div class="form-section-title">2. Areas of Support / Participation</div>
+          <div class="form-group">
+            <div class="checkbox-group" style="display:flex;flex-direction:column;gap:12px;">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="p_financial"/>Financial Support</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="p_inkind"/>In-kind Support</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="p_vol"/>Volunteer Support</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="p_corporate"/>Corporate / Community Partnership</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Description of Partnership Proposal</label>
+            <textarea id="p_description" rows="4" placeholder="Describe how you or your organization would like to partner with Haven of Hope Foundation Uganda..."></textarea>
+          </div>
+
+          <div class="form-section-title">3. Declaration</div>
+          <div class="form-group">
+            <label style="display:flex;align-items:flex-start;gap:10px;font-weight:400;">
+              <input type="checkbox" id="p_declaration" required style="margin-top:3px;"/>
+              By submitting this form, I/We confirm our commitment to partner with Haven of Hope Foundation Uganda in accordance
+               with the Foundation's guidelines and objectives.
+            </label>
+          </div>
+
+          <div class="form-submit">
+            <button type="button" class="btn btn-primary" onclick="submitPartnership()">
+              <i class="fas fa-handshake"></i> Submit Partnership Application
+            </button>
+            <p class="form-note">THIS INFORMATION WILL BE KEPT CONFIDENTIAL</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CONFIRMATION DOC (shown after donation submission) -->
+    <div class="confirmation-section" id="confirmationDoc">
+      <div style="text-align:center; margin-bottom:20px;"><img src="IMAGES/havenlogo.jpeg" alt="Haven of Hope Foundation Logo" style="width:80px; height:80px; border-radius:50%; object-fit:cover;"></div>
+      <div class="check">✅</div>
+      <h2>Thank You for Your Support!</h2>
+      <p>Your commitment has been received. Haven of Hope Foundation Uganda officially acknowledges you as a
+         valued member of our donor and partner network.</p>
+      <p style="margin-top:12px;opacity:0.85;">A confirmation document has been generated below. Please 
+        save or print for your records.</p>
+      <button onclick="window.print()" class="btn btn-secondary" style="margin-top:18px;"><i class="fas fa-print"></i> Print Confirmation</button>
+    </div>
+
+    <!-- DONOR CONFIRMATION DOCUMENT -->
+    <div class="doc-preview" id="donorConfDoc" style="display:none;max-width:750px;margin:30px auto 0;">
+      <div class="doc-header">
+        <div style="text-align:center; margin-bottom:12px;"><img src="IMAGES/havenlogo.jpeg" alt="Haven of Hope Foundation Logo" style="width:70px; height:70px; border-radius:50%; object-fit:cover;"></div>
+        <h3> HAVEN OF HOPE FOUNDATION UGANDA</h3>
+        <p>Caring Today, Empowering Tomorrow</p>
+         <p>Tel:+256 742-792-518/789-149-250/752-064-779/774-592-855</p>
+         <p>Email:havenhopefoundation22@gmail.com</p>
+        <p><strong>OFFICIAL DONOR / SPONSOR DOCUMENT OF CONFIRMATION</strong></p>
+        <p>Document No.: <strong id="doc_number">2026/HOHFU-DON/001</strong> &nbsp;&nbsp; Date: <strong id="doc_date"></strong></p>
+      </div>
+      <div class="doc-body">
+        <p>This is to formally acknowledge that:</p>
+        <br>
+        <p><strong>Name / Organization:</strong> <span id="doc_donor_name">—</span></p>
+        <p><strong>Contact Person:</strong> <span id="doc_contact">—</span></p>
+        <p><strong>Address:</strong> <span id="doc_address">—</span></p>
+        <br>
+        <p>Has been officially registered and recognized as a valued donor, sponsor and partner of <strong>Haven of Hope Foundation 
+          
+          Uganda</strong>. This documentation affirms that the above-named individual/organization is now part of our network
+           of supporters and is committed to contributing to the vision, mission and activities of the Foundation in accordance
+            with our policies and objectives.</p>
+        <br>
+        <p><strong>Areas of Support / Participation:</strong> <span id="doc_support_areas">—</span></p>
+        <br>
+        <p><em>By this document, Haven of Hope Foundation Uganda acknowledges and recognizes the above as an official
+           member of the Foundation's donor and partner network.</em></p>
+        <br>
+        <div style="display:flex;justify-content:space-between;margin-top:30px;padding-top:20px;border-top:1px solid #ddd;">
+          <div style="text-align:center;">
+            <div style="border-top:1px solid #333;margin-top:30px;padding-top:8px;width:160px;">Director's Signature</div>
+          </div>
+          <div style="text-align:center;">
+            <p style="color:var(--green);font-size:1.5rem;">OFFICIAL STAMP</p>
+          </div>
+          <div style="text-align:center;">
+            <div style="border-top:1px solid #333;margin-top:30px;padding-top:8px;width:160px;">CO-Director's Signature</div>
+          </div>
+        </div>
+        <p style="text-align:center;margin-top:20px;font-size:0.78rem;color:#888;">THIS INFORMATION WILL BE KEPT CONFIDENTIAL</p>
+      </div>
+    </div>
+
+    <!-- PARTNERSHIP CONFIRMATION DOCUMENT -->
+    <div class="doc-preview" id="partnershipConfDoc" style="display:none;max-width:750px;margin:30px auto 0;">
+      <div class="doc-header">
+        <div style="text-align:center; margin-bottom:12px;"><img src="IMAGES/havenlogo.jpeg" alt="Haven of Hope Foundation Logo" style="width:70px; height:70px; border-radius:50%; object-fit:cover;"></div>
+        <h3>HAVEN OF HOPE FOUNDATION UGANDA</h3>
+        <p>Caring Today, Empowering Tomorrow</p>
+        <p>Tel:+256 742-792-518/789-149-250/752-064-779/774-592-855</p>
+        <p>Email:havenhopefoundation22@gmail.com</p>
+        <p><strong>OFFICIAL PARTNERSHIP AGREEMENT CONFIRMATION</strong></p>
+        <p>Document No.: <strong id="partnership_doc_number">2026/HOHFU-PART/001</strong> &nbsp;&nbsp; Date: <strong id="partnership_doc_date"></strong></p>
+      </div>
+      <div class="doc-body">
+        <p>This is to officially acknowledge that:</p>
+        <br>
+        <p><strong>Organization / Individual Name:</strong> <span id="partnership_org_name">—</span></p>
+        <p><strong>Contact Person:</strong> <span id="partnership_contact">—</span></p>
+        <p><strong>Phone Number:</strong> <span id="partnership_phone">—</span></p>
+        <p><strong>Email Address:</strong> <span id="partnership_email">—</span></p>
+        <p><strong>Physical Address:</strong> <span id="partnership_address">—</span></p>
+        <br>
+        <p>Has been officially recognized and accepted as an <strong>Official Partner</strong> of <strong>Haven of Hope Foundation Uganda</strong>.</p>
+        <br>
+        <p><strong>Areas of Partnership / Support:</strong></p>
+        <p style="margin-left:20px;" id="partnership_areas">—</p>
+        <br>
+        <p><strong>Partnership Proposal Summary:</strong></p>
+        <p style="margin-left:20px;" id="partnership_description">—</p>
+        <br>
+        <p><em>This document confirms that the above-named organization/individual is now an official partner of Haven of Hope Foundation Uganda and will work collaboratively to advance our mission of providing care, protection and empowerment to vulnerable children and communities.</em></p>
+        <br>
+        <div style="display:flex;justify-content:space-between;margin-top:30px;padding-top:20px;border-top:1px solid #ddd;">
+          <div style="text-align:center;">
+            <div style="border-top:1px solid #333;margin-top:30px;padding-top:8px;width:160px;">Director's Signature</div>
+          </div>
+          <div style="text-align:center;">
+            <p style="color:var(--green);font-size:1.5rem;">OFFICIAL STAMP</p>
+          </div>
+          <div style="text-align:center;">
+            <div style="border-top:1px solid #333;margin-top:30px;padding-top:8px;width:160px;">CO-Director's Signature</div>
+          </div>
+        </div>
+        <p style="text-align:center;margin-top:20px;font-size:0.78rem;color:#888;">THIS INFORMATION WILL BE KEPT CONFIDENTIAL</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BANK INFO -->
+<section style="padding:60px 0;background:white;">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2>Payment Information</h2>
+      <p>Use the details below to complete your donation via bank transfer or mobile money.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:800px;margin:0 auto;" class="reveal">
+      <div style="background:var(--light-gray);border-radius:12px;padding:28px;border-left:5px solid var(--green);">
+        <h3 style="color:var(--green-dark);margin-bottom:16px;"><i class="fas fa-university"></i> Bank Transfer</h3>
+        <p style="color:#555;font-size:0.9rem;margin-bottom:10px;"><strong>Bank Name:</strong> To be confirmed by Foundation</p>
+        <p style="color:#555;font-size:0.9rem;margin-bottom:10px;"><strong>Account Name:</strong> Haven of Hope Foundation Uganda</p>
+        <p style="color:#555;font-size:0.9rem;margin-bottom:10px;"><strong>Contact for details:</strong> +256 742-792-518/+256 789-149-250</p>
+        <p style="color:#888;font-size:0.8rem;margin-top:14px;"><i class="fas fa-info-circle"></i> Please contact us for full bank details before transferring.</p>
+      </div>
+      <div style="background:var(--light-gray);border-radius:12px;padding:28px;border-left:5px solid var(--red);">
+        <h3 style="color:var(--red-dark);margin-bottom:16px;"><i class="fas fa-mobile-alt"></i> Mobile Money (MTN / Airtel)</h3>
+        <p style="color:#555;font-size:0.9rem;margin-bottom:10px;"><strong>MTN Mobile Money:</strong> +256 789-149-250</p>
+        <p style="color:#555;font-size:0.9rem;margin-bottom:10px;"><strong>Airtel Money:</strong>+256 742-792-518 </p>
+        <p style="color:#555;font-size:0.9rem;margin-bottom:10px;"><strong>Name:</strong> Haven of Hope Foundation</p>
+        <p style="color:#888;font-size:0.8rem;margin-top:14px;"><i class="fas fa-info-circle"></i> Send payment and screenshot 
+          to our 
+          WhatsApp: +256 789-149-250/+256 752-064-779</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-top">
+          <div class="footer-logo">
+            <img src="IMAGES/havenlogo.jpeg" alt="Haven of Hope Foundation Logo">
+          </div>
+          <div class="footer-brand-copy">
+            <h3>Haven of Hope Foundation</h3>
+            <p class="footer-motto">Caring Today, Empowering Tomorrow</p>
+          </div>
+        </div>
+        <p>Supporting vulnerable children and communities through shelter, healthcare, education and social development.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="about.html"><i class="fas fa-chevron-right"></i> About</a></li>
+          <li><a href="programs.html"><i class="fas fa-chevron-right"></i> Programs</a></li>
+          <li><a href="register-child.html"><i class="fas fa-chevron-right"></i> Register a Child</a></li>
+          <li><a href="donate.html"><i class="fas fa-chevron-right"></i> Donate</a></li>
+          <li><a href="testimonials.html"><i class="fas fa-chevron-right"></i> Testimonials</a></li>
+          <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-programs">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="programs.html"><i class="fas fa-home"></i> Shelter</a></li>
+          <li><a href="programs.html"><i class="fas fa-heartbeat"></i> Healthcare</a></li>
+          <li><a href="programs.html"><i class="fas fa-utensils"></i> Nutrition</a></li>
+          <li><a href="programs.html"><i class="fas fa-book-open"></i> Education</a></li>
+          <li><a href="programs.html"><i class="fas fa-hands-helping"></i> Social Development</a></li>
+          <li><a href="programs.html"><i class="fas fa-globe-africa"></i> Nakivale Outreach</a></li>
+        </ul>
+      </div>
+      <div class="footer-developer-contact">
+        <h4>Developed By:</h4>
+        <div class="profile-card profile-card-developer">
+          <div class="footer-initials">KU</div>
+          <div class="profile-info">
+            <strong>Kamusa Usama</strong>
+            <span>IT Professional</span>
+            <a href="https://wa.me/256752064779" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            <a href="tel:+256752064779"><i class="fas fa-phone"></i> +256 752 064 779</a>
+            <a href="mailto:usamakamusa@gmail.com"><i class="fas fa-envelope"></i> usamakamusa@gmail.com</a>
+          </div>
+        </div>
+        <div class="footer-channels">
+          <span>Our Channels</span>
+          <div class="channel-icons">
+            <a href="#" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i></a>
+            <a href="#" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="X" target="_blank" rel="noopener noreferrer"><i class="fab fa-x"></i></a>
+            <a href="#" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <span>&copy; 2026 Haven of Hope Foundation Uganda. All rights reserved.</span>
+      <span>Designed & Built by Kamusa Usama</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+function switchTab(tabId) {
+  document.querySelectorAll('.donate-tab-btn').forEach((btn, i) => {
+    const tabs = ['donation','donor-reg','partnership'];
+    btn.classList.toggle('active', tabs[i] === tabId);
+  });
+  document.querySelectorAll('.donate-tab-panel').forEach(panel => {
+    panel.classList.remove('active');
+  });
+  document.getElementById('tab-'+tabId).classList.add('active');
+}
+
+function getCheckedValues(inputs) {
+  return Array.from(inputs).filter(i => i.checked).map(i => i.value).join(', ');
+}
+
+let donorCounter = parseInt(localStorage.getItem('donorCounter')) || 1;
+let partnerCounter = parseInt(localStorage.getItem('partnerCounter')) || 1;
+let sponsorCounter = parseInt(localStorage.getItem('sponsorCounter')) || 1;
+
+function generateDocNumber(type) {
+    const currentYear = new Date().getFullYear();
+    let prefix, counter, storageKey;
+
+    switch(type) {
+        case 'donor':
+            prefix = 'DON';
+            counter = donorCounter;
+            storageKey = 'donorCounter';
+            localStorage.setItem(storageKey, donorCounter + 1);
+            donorCounter++;
+            break;
+        case 'partner':
+            prefix = 'PTN';
+            counter = partnerCounter;
+            storageKey = 'partnerCounter';
+            localStorage.setItem(storageKey, partnerCounter + 1);
+            partnerCounter++;
+            break;
+        case 'sponsor':
+            prefix = 'SPRS';
+            counter = sponsorCounter;
+            storageKey = 'sponsorCounter';
+            localStorage.setItem(storageKey, sponsorCounter + 1);
+            sponsorCounter++;
+            break;
+        default:
+            prefix = 'DON';
+            counter = donorCounter;
+            storageKey = 'donorCounter';
+            localStorage.setItem(storageKey, donorCounter + 1);
+            donorCounter++;
+    }
+    
+    const formattedNumber = String(counter).padStart(3, '0');
+    return `${currentYear}/HOHFU-${prefix}/${formattedNumber}`;
+}
+
+// Reset functions for admin panel
+function resetDonorCounter() {
+    donorCounter = 1;
+    localStorage.setItem('donorCounter', 1);
+}
+
+function resetPartnerCounter() {
+    partnerCounter = 1;
+    localStorage.setItem('partnerCounter', 1);
+}
+
+function resetSponsorCounter() {
+    sponsorCounter = 1;
+    localStorage.setItem('sponsorCounter', 1);
+}
+
+// Child Registration Counter
+let childDocCounter = parseInt(localStorage.getItem('childDocCounter')) || 1;
+
+function generateChildDocNumber() {
+    const currentYear = new Date().getFullYear();
+    const formattedNumber = String(childDocCounter).padStart(4, '0');
+    const docNumber = `${currentYear}/HOHFU-CHILD/${formattedNumber}`;
+    localStorage.setItem('childDocCounter', childDocCounter + 1);
+    childDocCounter++;
+    return docNumber;
+}
+
+function resetChildCounter() {
+    childDocCounter = 1;
+    localStorage.setItem('childDocCounter', 1);
+}
+
+// Reset all counters
+function resetAllCounters() {
+    donorCounter = 1;
+    partnerCounter = 1;
+    sponsorCounter = 1;
+    childDocCounter = 1;
+    localStorage.setItem('donorCounter', 1);
+    localStorage.setItem('partnerCounter', 1);
+    localStorage.setItem('sponsorCounter', 1);
+    localStorage.setItem('childDocCounter', 1);
+}
+
+// Helper to get current counters
+function getCurrentCounters() {
+    return {
+        donor: parseInt(localStorage.getItem('donorCounter')) || 1,
+        partner: parseInt(localStorage.getItem('partnerCounter')) || 1,
+        sponsor: parseInt(localStorage.getItem('sponsorCounter')) || 1,
+        child: parseInt(localStorage.getItem('childDocCounter')) || 1
+    };
+}
+
+function submitDonationForm() {
+  if (!document.getElementById('d_name').value.trim()) {
+    showAlert('Please enter your full name or organization name.', 'error', 'donationAlert');
+    return;
+  }
+  if (!document.getElementById('d_phone').value.trim()) {
+    showAlert('Please enter your phone number.', 'error', 'donationAlert');
+    return;
+  }
+  if (!document.getElementById('d_declaration').checked) {
+    showAlert('Please check the declaration box to proceed.', 'error', 'donationAlert');
+    return;
+  }
+
+  // Save to localStorage as mock DB
+  const record = {
+    id: generateDocNumber(),
+    type: 'donation_commitment',
+    name: document.getElementById('d_name').value,
+    contact_person: document.getElementById('d_contact_person').value,
+    phone: document.getElementById('d_phone').value,
+    email: document.getElementById('d_email').value,
+    address: document.getElementById('d_address').value,
+    amount: document.getElementById('d_amount').value,
+    inkind_items: document.getElementById('d_inkind_items').value,
+    comments: document.getElementById('d_comments').value,
+    date: new Date().toLocaleDateString(),
+    status: 'Pending'
+  };
+
+  let records = JSON.parse(localStorage.getItem('hoh_donors') || '[]');
+  records.push(record);
+  localStorage.setItem('hoh_donors', JSON.stringify(records));
+
+  // Show doc
+  document.getElementById('doc_number').textContent = record.id;
+  document.getElementById('doc_date').textContent = record.date;
+  document.getElementById('doc_donor_name').textContent = record.name;
+  document.getElementById('doc_contact').textContent = record.contact_person || 'N/A';
+  document.getElementById('doc_address').textContent = record.address || 'N/A';
+
+  const areas = [];
+  if (document.getElementById('d_financial').checked) areas.push('Financial Donation');
+  if (document.getElementById('d_inkind').checked) areas.push('In-kind Donation');
+  if (document.getElementById('d_partner').checked) areas.push('Partnership/Sponsorship');
+  if (document.getElementById('d_volunteer').checked) areas.push('Volunteer Support');
+  document.getElementById('doc_support_areas').textContent = areas.join(', ') || 'General Support';
+
+  document.getElementById('confirmationDoc').classList.add('show');
+  document.getElementById('donorConfDoc').style.display = 'block';
+  document.getElementById('confirmationDoc').scrollIntoView({behavior:'smooth'});
+}
+
+function submitDonorReg() {
+  if (!document.getElementById('dr_name').value.trim() || !document.getElementById('dr_phone').value.trim() || !document.getElementById('dr_email').value.trim()) {
+    showAlert('Please fill in all required fields (Name, Phone, Email).', 'error', 'donorRegAlert');
+    return;
+  }
+  if (!document.getElementById('dr_declaration').checked) {
+    showAlert('Please check the declaration box.', 'error', 'donorRegAlert');
+    return;
+  }
+
+  const record = {
+    id: generateDocNumber(),
+    type: 'donor_registration',
+    name: document.getElementById('dr_name').value,
+    phone: document.getElementById('dr_phone').value,
+    email: document.getElementById('dr_email').value,
+    address: document.getElementById('dr_address').value,
+    comments: document.getElementById('dr_comments').value,
+    date: new Date().toLocaleDateString(),
+    status: 'Registered'
+  };
+
+  let records = JSON.parse(localStorage.getItem('hoh_donors') || '[]');
+  records.push(record);
+  localStorage.setItem('hoh_donors', JSON.stringify(records));
+
+  // Show donor confirmation doc
+  document.getElementById('doc_number').textContent = record.id;
+  document.getElementById('doc_date').textContent = record.date;
+  document.getElementById('doc_donor_name').textContent = record.name;
+  document.getElementById('doc_contact').textContent = 'N/A';
+  document.getElementById('doc_address').textContent = record.address || 'N/A';
+
+  const areas = [];
+  if (document.getElementById('dr_financial_sponsor').checked) areas.push('Financial Sponsorship');
+  if (document.getElementById('dr_inkind_support').checked) areas.push('In-kind Support');
+  if (document.getElementById('dr_volunteer_reg').checked) areas.push('Volunteer');
+  if (document.getElementById('dr_corporate').checked) areas.push('Corporate Partnership');
+  document.getElementById('doc_support_areas').textContent = areas.join(', ') || 'General Donor Support';
+
+  document.getElementById('confirmationDoc').classList.add('show');
+  document.getElementById('donorConfDoc').style.display = 'block';
+  document.getElementById('confirmationDoc').scrollIntoView({behavior:'smooth'});
+
+  showAlert('🎉 You have been successfully registered as a donor! A confirmation document has been generated below. Registration Number: ' + record.id, 'success', 'donorRegAlert');
+}
+
+function submitPartnership() {
+  if (!document.getElementById('p_name').value.trim() || !document.getElementById('p_phone').value.trim()) {
+    showAlert('Please fill in all required fields.', 'error', 'partnershipAlert');
+    return;
+  }
+  if (!document.getElementById('p_declaration').checked) {
+    showAlert('Please check the declaration box.', 'error', 'partnershipAlert');
+    return;
+  }
+
+  const record = {
+    id: generateDocNumber(),
+    type: 'partnership_application',
+    name: document.getElementById('p_name').value,
+    contact_person: document.getElementById('p_contact_person').value,
+    phone: document.getElementById('p_phone').value,
+    email: document.getElementById('p_email').value,
+    address: document.getElementById('p_address').value,
+    description: document.getElementById('p_description').value,
+    date: new Date().toLocaleDateString(),
+    status: 'Under Review'
+  };
+
+  let records = JSON.parse(localStorage.getItem('hoh_donors') || '[]');
+  records.push(record);
+  localStorage.setItem('hoh_donors', JSON.stringify(records));
+
+  // Show partnership confirmation doc
+  document.getElementById('partnership_doc_number').textContent = record.id;
+  document.getElementById('partnership_doc_date').textContent = record.date;
+  document.getElementById('partnership_org_name').textContent = record.name;
+  document.getElementById('partnership_contact').textContent = record.contact_person || 'N/A';
+  document.getElementById('partnership_phone').textContent = record.phone;
+  document.getElementById('partnership_email').textContent = record.email || 'N/A';
+  document.getElementById('partnership_address').textContent = record.address || 'N/A';
+
+  const areas = [];
+  if (document.getElementById('p_financial').checked) areas.push('Financial Support');
+  if (document.getElementById('p_inkind').checked) areas.push('In-kind Support');
+  if (document.getElementById('p_vol').checked) areas.push('Volunteer Support');
+  if (document.getElementById('p_corporate').checked) areas.push('Corporate / Community Partnership');
+  document.getElementById('partnership_areas').textContent = areas.join(', ') || 'General Partnership';
+
+  document.getElementById('partnership_description').textContent = record.description || 'To be discussed with Foundation leadership';
+
+  document.getElementById('confirmationDoc').classList.add('show');
+  document.getElementById('partnershipConfDoc').style.display = 'block';
+  document.getElementById('confirmationDoc').scrollIntoView({behavior:'smooth'});
+
+  showAlert('✅ Partnership application submitted! Reference: ' + record.id + '. A confirmation document has been generated below.', 'success', 'partnershipAlert');
+}
+
+// Check if URL has #donor-register anchor
+if (window.location.hash === '#donor-register') {
+  switchTab('donor-reg');
+}
+</script>
+</body>
+</html>

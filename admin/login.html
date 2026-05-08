@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' cdn.jsdelivr.net; img-src 'self' data:; font-src 'self' cdn.jsdelivr.net" />
+  <title>Admin Login | Haven of Hope Foundation Uganda</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"/>
+  <style>
+    .toggle-pwd { position:relative; }
+    .toggle-pwd input { padding-right:42px; }
+    .toggle-pwd .eye-btn { position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#888;font-size:1rem; }
+    .demo-cred { background:#f0fff0;border:1px solid var(--green-light);border-radius:8px;padding:12px 16px;margin-bottom:18px;font-size:0.82rem;color:#555;text-align:center; }
+    .demo-cred strong { color:var(--green-dark); }
+  </style>
+</head>
+<body class="admin-body">
+
+<div class="admin-login">
+  <div class="login-card">
+    <div class="logo-icon" style="background:linear-gradient(135deg,var(--green-dark),var(--red));"><img src="../IMAGES/havenlogo.jpeg" alt="Haven of Hope Foundation Logo" style="width:100%; height:100%; border-radius:50%; object-fit:cover;"></div>
+    <h2>Admin Portal</h2>
+    <p>Haven of Hope Foundation Uganda</p>
+
+    <div class="demo-cred">
+      <strong>Demo Credentials:</strong><br>
+      Username: <strong>admin</strong> &nbsp;|&nbsp; Password: <strong>hoh2024</strong>
+    </div>
+
+    <div id="loginAlert" class="alert"></div>
+
+    <div class="form-group" style="text-align:left;">
+      <label>Username</label>
+      <input type="text" id="login_username" placeholder="Enter username" autocomplete="off" autocapitalize="none" autocorrect="off"/>
+    </div>
+    <div class="form-group toggle-pwd" style="text-align:left;">
+      <label>Password</label>
+      <div style="position:relative;">
+        <input type="password" id="login_password" placeholder="Enter password" autocomplete="off" />
+        <button class="eye-btn" type="button" onclick="togglePwd()"><i class="fas fa-eye" id="eyeIcon"></i></button>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:0.82rem;">
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:400;color:#666;">
+        <input type="checkbox" id="rememberMe"/> Remember me
+      </label>
+      <a href="#" style="color:var(--green);">Forgot password?</a>
+    </div>
+    <button class="login-btn" onclick="adminLogin()"><i class="fas fa-sign-in-alt"></i> Login</button>
+    <p style="margin-top:18px;font-size:0.8rem;color:#aaa;"><i class="fas fa-lock"></i> Secure admin access only</p>
+    <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--mid-gray);">
+      <a href="../index.html" style="color:var(--green);font-size:0.85rem;"><i class="fas fa-arrow-left"></i> Back to Website</a>
+    </div>
+  </div>
+</div>
+
+<script>
+function togglePwd() {
+  const input = document.getElementById('login_password');
+  const icon = document.getElementById('eyeIcon');
+  if (input.type === 'password') {
+    input.type = 'text';
+    icon.classList.replace('fa-eye', 'fa-eye-slash');
+  } else {
+    input.type = 'password';
+    icon.classList.replace('fa-eye-slash', 'fa-eye');
+  }
+}
+
+function adminLogin() {
+  const username = document.getElementById('login_username').value.trim();
+  const password = document.getElementById('login_password').value;
+  const alert = document.getElementById('loginAlert');
+
+  if (!username || !password) {
+    alert.textContent = 'Please enter username and password.';
+    alert.className = 'alert alert-error show';
+    return;
+  }
+
+  // Demo credentials check
+  if (username === 'admin' && password === 'hoh2024') {
+    sessionStorage.setItem('hoh_admin_logged', 'true');
+    sessionStorage.setItem('hoh_admin_user', 'Administrator');
+    alert.textContent = 'Login successful! Redirecting...';
+    alert.className = 'alert alert-success show';
+    setTimeout(() => { window.location.href = 'dashboard.html'; }, 1000);
+  } else if (username === 'director' && password === 'director2024') {
+    sessionStorage.setItem('hoh_admin_logged', 'true');
+    sessionStorage.setItem('hoh_admin_user', 'Director');
+    setTimeout(() => { window.location.href = 'dashboard.html'; }, 1000);
+  } else {
+    const failCount = Number(localStorage.getItem('hoh_login_failures') || '0') + 1;
+    localStorage.setItem('hoh_login_failures', String(failCount));
+    if (failCount >= 3) {
+      alert.textContent = 'Invalid login. Multiple failed attempts detected. Please verify your credentials or contact support.';
+    } else {
+      alert.textContent = 'Invalid username or password. Please try again.';
+    }
+    alert.className = 'alert alert-error show';
+    document.getElementById('login_password').value = '';
+  }
+}
+
+// Allow Enter key
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') adminLogin();
+});
+
+// Auto-redirect if already logged in
+if (sessionStorage.getItem('hoh_admin_logged') === 'true') {
+  window.location.href = 'dashboard.html';
+}
+</script>
+</body>
+</html>

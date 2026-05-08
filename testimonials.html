@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' cdn.jsdelivr.net; img-src 'self' data:; font-src 'self' cdn.jsdelivr.net" />
+  <title>Testimonials | Haven of Hope Foundation Uganda</title>
+  <meta name="description" content="Read stories of hope and transformation from children, families, volunteers and donors of Haven of Hope Foundation Uganda.">
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"/>
+  <style>
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+    .revealed { opacity: 1; transform: translateY(0); }
+    .testimonials-all { padding: 90px 0; background: white; }
+    .testi-filter-bar { display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:40px; }
+    .testi-filter-btn { padding:9px 22px;border-radius:25px;border:2px solid var(--mid-gray);background:white;font-size:0.88rem;font-weight:600;cursor:pointer;transition:var(--transition);color:var(--dark-gray); }
+    .testi-filter-btn:hover,.testi-filter-btn.active { background:var(--green);color:white;border-color:var(--green); }
+    .testi-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:28px; }
+    .testi-card { background:white;border:1px solid var(--mid-gray);border-radius:14px;padding:28px;box-shadow:var(--shadow);transition:var(--transition);position:relative;overflow:hidden; }
+    .testi-card::before { content:'❝';font-size:5rem;color:var(--green);position:absolute;top:-5px;left:14px;opacity:0.1;font-family:Georgia,serif; }
+    .testi-card:hover { transform:translateY(-6px);border-color:var(--green); }
+    .testi-card.red-accent::before { color:var(--red); }
+    .testi-card.red-accent:hover { border-color:var(--red); }
+    .testi-category { display:inline-block;padding:3px 12px;border-radius:20px;font-size:0.72rem;font-weight:700;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.5px; }
+    .cat-child { background:#e3f8ff;color:var(--green-dark); }
+    .cat-parent { background:#fff3e0;color:#e65100; }
+    .cat-volunteer { background:#e3f2fd;color:#1565c0; }
+    .cat-donor { background:#fce4ec;color:#c62828; }
+    .testi-text { font-style:italic;color:#555;margin-bottom:18px;line-height:1.7;font-size:0.92rem; }
+    .testi-author { display:flex;align-items:center;gap:12px; }
+    .testi-avatar { width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:1.1rem;flex-shrink:0; }
+    .testi-author-info strong { display:block;color:var(--green-dark);font-weight:600;font-size:0.9rem; }
+    .testi-author-info span { font-size:0.78rem;color:#999; }
+    .featured-testi { padding:80px 0;background:linear-gradient(135deg,var(--green-dark),var(--green)); }
+    .featured-testi-inner { max-width:800px;margin:0 auto;text-align:center;color:white; }
+    .featured-testi-inner .big-quote { font-size:5rem;opacity:0.3;font-family:Georgia,serif;line-height:1;margin-bottom:-20px; }
+    .featured-testi-inner .quote-text { font-size:1.3rem;font-style:italic;opacity:0.95;line-height:1.7;margin-bottom:25px; }
+    .featured-testi-inner .author { display:inline-flex;align-items:center;gap:14px;background:rgba(255,255,255,0.15);padding:12px 22px;border-radius:50px; }
+    .featured-testi-inner .author .av { width:46px;height:46px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700; }
+    .share-story { padding:80px 0;background:var(--light-gray); }
+    .share-form-wrapper { max-width:700px;margin:0 auto;background:white;border-radius:12px;box-shadow:var(--shadow);overflow:hidden; }
+    .impact-numbers { padding:70px 0;background:white; }
+    .impact-row { display:flex;justify-content:center;gap:50px;flex-wrap:wrap; }
+    .impact-num-item { text-align:center; }
+    .impact-num-item .big-num { font-size:3rem;font-weight:800;color:var(--green-dark); }
+    .impact-num-item .big-num.red { color:var(--red); }
+    .impact-num-item .lbl { color:#666;font-size:0.88rem;margin-top:4px; }
+    @media(max-width:992px) { .testi-grid { grid-template-columns:1fr 1fr; } }
+    @media(max-width:600px) { .testi-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav class="navbar">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><img src="IMAGES/havenlogo.jpeg" alt="Haven of Hope Foundation Logo" style="width:100%; height:100%; border-radius:50%; object-fit:cover;"></div>
+        <div class="logo-text"><h1>Haven of Hope Foundation</h1><span>Caring Today, Empowering Tomorrow</span></div>
+      </a>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="programs.html">Our Programs</a></li>
+        <li><a href="register-child.html">Register a Child</a></li>
+        <li><a href="testimonials.html" class="active">Testimonials</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="donate.html" class="btn-donate">Donate Now ❤️</a></li>
+        <li><a href="admin/login.html">Admin Login</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <h1>Stories of Hope</h1>
+    <p>Real voices, real lives transformed  hear from the children, families and supporters of Haven of Hope</p>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> <span>›</span> <span>Testimonials</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED TESTIMONIAL -->
+<section class="featured-testi">
+  <div class="container">
+    <div class="featured-testi-inner reveal">
+      <div class="big-quote">❝</div>
+      <p class="quote-text">"Haven of Hope Foundation is not just an organization it is a family. When my children were 
+        struggling and I had nowhere to turn, Kamusa and his team opened their doors. Today my children are in school, healthy 
+        and smiling. This foundation is God's gift to our community."</p>
+      <div class="author">
+        <div class="av">FK</div>
+        <div style="text-align:left;">
+          <strong>Fatuma Kyomuhendo</strong>
+          <span style="display:block;font-size:0.8rem;opacity:0.8;">Parent, Beneficiary Family</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT NUMBERS -->
+<section class="impact-numbers">
+  <div class="container">
+    <div class="impact-row reveal">
+      <div class="impact-num-item">
+        <div class="big-num" data-target="250" data-suffix="+">0</div>
+        <div class="lbl">Children Served</div>
+      </div>
+      <div class="impact-num-item">
+        <div class="big-num red" data-target="100" data-suffix="+">0</div>
+        <div class="lbl">Families Reached</div>
+      </div>
+      <div class="impact-num-item">
+        <div class="big-num" data-target="08" data-suffix="+">0</div>
+        <div class="lbl">Donors &amp; Partners</div>
+      </div>
+      <div class="impact-num-item">
+        <div class="big-num red" data-target="4" data-suffix="">0</div>
+        <div class="lbl">Years of Impact</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALL TESTIMONIALS -->
+<section class="testimonials-all">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2>Voices of Change</h2>
+      <p>Every story shared is a testament to the power of compassion, community and committed action.</p>
+    </div>
+
+    <div class="testi-filter-bar reveal">
+      <button class="testi-filter-btn active" data-cat="all">All Stories</button>
+      <button class="testi-filter-btn" data-cat="parent">Parents</button>
+      <button class="testi-filter-btn" data-cat="volunteer">Volunteers</button>
+      <button class="testi-filter-btn" data-cat="donor">Donors</button>
+      <button class="testi-filter-btn" data-cat="child">Children</button>
+    </div>
+
+    <div class="testi-grid" id="testimonialGrid">
+
+      <div class="testi-card reveal" data-cat="parent">
+        <span class="testi-category cat-parent">Parent</span>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Haven of Hope gave my daughter access to education that I could never have afforded. 
+          She is now top of her class and full of ambition. We are forever grateful for what Kamusa and his team have done."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,var(--green-dark),var(--green));">AM</div>
+          <div class="testi-author-info">
+            <strong>Amina Mutesi</strong>
+            <span>Parent, Kampala</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal red-accent" data-cat="volunteer">
+        <span class="testi-category cat-volunteer">Volunteer</span>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Volunteering with this foundation changed my perspective on life. The founder's passion is infectious
+           every child here is treated like family. I've seen firsthand the impact this foundation makes every single day."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,var(--red-dark),var(--red));">JO</div>
+          <div class="testi-author-info">
+            <strong>James Okello</strong>
+            <span>Volunteer, Mbarara</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal" data-cat="donor">
+        <span class="testi-category cat-donor">Donor</span>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"As a donor partner, I have seen how transparently and diligently this organization works.
+           The impact of every shilling donated is clearly visible. I am proud to be associated with such genuine work."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,var(--green),var(--red));">GN</div>
+          <div class="testi-author-info">
+            <strong>Grace Nakato</strong>
+            <span>Donor Partner</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal" data-cat="child">
+        <span class="testi-category cat-child">Child</span>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Before I joined Haven of Hope, I had no books and could not go to school every day.
+           Now I have everything I need for school. I want to be a doctor so I can help other children like the foundation helped me."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,var(--green-dark),var(--green-light));">DK</div>
+          <div class="testi-author-info">
+            <strong>David K., Age 12</strong>
+            <span>Registered Child</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal red-accent" data-cat="parent">
+        <span class="testi-category cat-parent">Parent</span>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"When my husband passed away I didn't know how to feed my three children. Haven of Hope 
+          stepped in with food, school support and counseling. They saved our family. I am endlessly thankful."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,var(--red-dark),var(--red));">RN</div>
+          <div class="testi-author-info">
+            <strong>Rose Nabirye</strong>
+            <span>Single Mother, Masaka</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal" data-cat="donor">
+        <span class="testi-category cat-donor">Donor</span>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"I started donating small amounts monthly two years ago. The team sends regular 
+          updates and I can see exactly how my contributions are being used. This level of transparency is rare and commendable."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,var(--green),var(--red));">BM</div>
+          <div class="testi-author-info">
+            <strong>Brian Mugisha</strong>
+            <span>Monthly Donor, Jinja</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal" data-cat="volunteer">
+        <span class="testi-category cat-volunteer">Volunteer</span>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"The Nakivale refugee camp charity event was one of the most moving experiences of my life.
+           Seeing the faces of children light up when they received food and supplies that's why I keep coming back to volunteer."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,var(--green-dark),var(--green));">PN</div>
+          <div class="testi-author-info">
+            <strong>Patricia Namukasa</strong>
+            <span>Volunteer, Buyende</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal red-accent" data-cat="child">
+        <span class="testi-category cat-child">Child</span>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"The people at Haven of Hope are so kind. They take us to play football and teach us important things.
+           I feel safe here and I know they care about us. Uncle Kamusa always checks on us."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,var(--red-dark),var(--red));">SA</div>
+          <div class="testi-author-info">
+            <strong>Sarah A., Age 9</strong>
+            <span>Registered Child</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal" data-cat="donor">
+        <span class="testi-category cat-donor">Donor</span>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Our company partnered with Haven of Hope as part of our CSR program. The professionalism and
+          dedication of their team impressed us greatly. We have renewed our partnership for a second year and plan 
+          to stay long-term."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,var(--green),var(--red));">KL</div>
+          <div class="testi-author-info">
+            <strong>Kyambadde Ltd</strong>
+            <span>Corporate Partner, Kampala</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SUBMITTED TESTIMONIALS CONTAINER -->
+    <div id="submittedTestimonialsContainer" style="margin-top:30px;"></div>
+
+  </div>
+</section>
+
+<!-- SHARE YOUR STORY -->
+<section class="share-story">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2>Share Your Story</h2>
+      <p>Have you been touched by the work of Haven of Hope? We'd love to hear your story and share it with the world.</p>
+    </div>
+    <div class="share-form-wrapper reveal">
+      <div class="form-header">
+        <img src="IMAGES/havenlogo.jpeg" alt="Haven of Hope Foundation Logo" style="width:80px; height:80px; border-radius:50%; object-fit:cover; display:block; margin:0 auto 20px;">
+        <h2> Submit Your Testimonial</h2>
+        <p>Your story can inspire others to support vulnerable children in Uganda.</p>
+      </div>
+      <div class="form-body">
+        <div id="testimonialAlert" class="alert"></div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Full Name <span style="color:red">*</span></label>
+            <input type="text" id="t_name" placeholder="Your name" required/>
+          </div>
+          <div class="form-group">
+            <label>Your Location</label>
+            <input type="text" id="t_location" placeholder="e.g. Kampala, Uganda"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Role</label>
+            <select id="t_role">
+              <option value=""> Select </option>
+              <option value="parent">Parent / Guardian</option>
+              <option value="child">Child / Youth</option>
+              <option value="volunteer">Volunteer</option>
+              <option value="donor">Donor / Partner</option>
+              <option value="community">Community Member</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Rating</label>
+            <select id="t_rating">
+              <option value="5">★★★★★ Excellent</option>
+              <option value="4">★★★★☆ Very Good</option>
+              <option value="3">★★★☆☆ Good</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Your Story / Testimonial <span style="color:red">*</span></label>
+          <textarea id="t_story" rows="5" placeholder="Tell us about your experience with Haven of Hope Foundation Uganda..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label style="display:flex;align-items:center;gap:8px;font-weight:400;">
+            <input type="checkbox" id="t_consent" required/>
+            I consent to Haven of Hope Foundation Uganda publishing my testimonial on their website and materials.
+          </label>
+        </div>
+        <div class="form-submit">
+          <button type="button" class="btn btn-green" onclick="submitTestimonial()">
+            <i class="fas fa-paper-plane"></i> Submit My Story
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Be Part of These Stories</h2>
+    <p>Your support creates the stories of hope that change communities and transform lives.</p>
+    <div class="cta-btns">
+      <a href="donate.html" class="btn btn-secondary"><i class="fas fa-donate"></i> Donate Now</a>
+      <a href="register-child.html" class="btn" style="background:white;color:var(--red);"><i class="fas fa-child"></i> Register a Child</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-top">
+          <div class="footer-logo">
+            <img src="IMAGES/havenlogo.jpeg" alt="Haven of Hope Foundation Logo">
+          </div>
+          <div class="footer-brand-copy">
+            <h3>Haven of Hope Foundation</h3>
+            <p class="footer-motto">Caring Today, Empowering Tomorrow</p>
+          </div>
+        </div>
+        <p>Supporting vulnerable children and communities through shelter, healthcare, education and social development.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="about.html"><i class="fas fa-chevron-right"></i> About</a></li>
+          <li><a href="programs.html"><i class="fas fa-chevron-right"></i> Programs</a></li>
+          <li><a href="register-child.html"><i class="fas fa-chevron-right"></i> Register a Child</a></li>
+          <li><a href="donate.html"><i class="fas fa-chevron-right"></i> Donate</a></li>
+          <li><a href="testimonials.html"><i class="fas fa-chevron-right"></i> Testimonials</a></li>
+          <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-programs">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="programs.html"><i class="fas fa-home"></i> Shelter</a></li>
+          <li><a href="programs.html"><i class="fas fa-heartbeat"></i> Healthcare</a></li>
+          <li><a href="programs.html"><i class="fas fa-utensils"></i> Nutrition</a></li>
+          <li><a href="programs.html"><i class="fas fa-book-open"></i> Education</a></li>
+          <li><a href="programs.html"><i class="fas fa-hands-helping"></i> Social Development</a></li>
+          <li><a href="programs.html"><i class="fas fa-globe-africa"></i> Nakivale Outreach</a></li>
+        </ul>
+      </div>
+      <div class="footer-developer-contact">
+        <h4>Developed By:</h4>
+        <div class="profile-card profile-card-developer">
+          <div class="footer-initials">KU</div>
+          <div class="profile-info">
+            <strong>Kamusa Usama</strong>
+            <span>IT Professional</span>
+            <a href="https://wa.me/256752064779" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            <a href="tel:+256752064779"><i class="fas fa-phone"></i> +256 752 064 779</a>
+            <a href="mailto:usamakamusa@gmail.com"><i class="fas fa-envelope"></i> usamakamusa@gmail.com</a>
+          </div>
+        </div>
+        <div class="footer-channels">
+          <span>Our Channels</span>
+          <div class="channel-icons">
+            <a href="#" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i></a>
+            <a href="#" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="X" target="_blank" rel="noopener noreferrer"><i class="fab fa-x"></i></a>
+            <a href="#" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <span>&copy; 2026 Haven of Hope Foundation Uganda. All rights reserved.</span>
+      <span>Designed & Built by Kamusa Usama</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+// Filter testimonials
+const filterBtns = document.querySelectorAll('.testi-filter-btn');
+const testiCards = document.querySelectorAll('#testimonialGrid .testi-card');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.getAttribute('data-cat');
+    testiCards.forEach(card => {
+      card.style.display = (cat === 'all' || card.getAttribute('data-cat') === cat) ? 'block' : 'none';
+    });
+  });
+});
+
+// Submit testimonial
+function submitTestimonial() {
+  const name = document.getElementById('t_name').value.trim();
+  const story = document.getElementById('t_story').value.trim();
+  const consent = document.getElementById('t_consent').checked;
+
+  if (!name) { showAlert('Please enter your name.', 'error', 'testimonialAlert'); return; }
+  if (!story) { showAlert('Please share your story.', 'error', 'testimonialAlert'); return; }
+  if (!consent) { showAlert('Please check the consent box.', 'error', 'testimonialAlert'); return; }
+
+  const record = {
+    name, story,
+    location: document.getElementById('t_location').value,
+    role: document.getElementById('t_role').value,
+    rating: document.getElementById('t_rating').value,
+    date: new Date().toLocaleDateString(),
+    status: 'Pending Review'
+  };
+
+  let testimonials = JSON.parse(localStorage.getItem('hoh_testimonials') || '[]');
+  testimonials.push(record);
+  localStorage.setItem('hoh_testimonials', JSON.stringify(testimonials));
+
+  showAlert('🙏 Thank you for sharing your story! It will be reviewed by our team and published shortly.', 'success', 'testimonialAlert');
+  document.getElementById('t_name').value = '';
+  document.getElementById('t_story').value = '';
+  document.getElementById('t_location').value = '';
+  document.getElementById('t_consent').checked = false;
+}
+
+// Load submitted testimonials from localStorage
+function loadSubmittedTestimonials() {
+  const container = document.getElementById('submittedTestimonialsContainer');
+  const testimonials = JSON.parse(localStorage.getItem('hoh_testimonials') || '[]');
+  const approved = testimonials.filter(t => t.status === 'Approved');
+  if (approved.length === 0) return;
+
+  let html = '<h3 style="color:var(--green-dark);margin-bottom:20px;text-align:center;">📣 Community Stories</h3><div class="testi-grid">';
+  approved.forEach(t => {
+    const initials = t.name.split(' ').map(n => n[0]).join('').substring(0,2).toUpperCase();
+    const stars = '★'.repeat(parseInt(t.rating)) + '☆'.repeat(5 - parseInt(t.rating));
+    html += `<div class="testi-card">
+      <span class="testi-category cat-${t.role || 'community'}" style="background:#e3f8ff;color:var(--green-dark);">Community</span>
+      <div class="stars">${stars}</div>
+      <p class="testi-text">"${t.story}"</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,var(--green-dark),var(--red));">${initials}</div>
+        <div class="testi-author-info">
+          <strong>${t.name}</strong>
+          <span>${t.location || 'Uganda'} · ${t.date}</span>
+        </div>
+      </div>
+    </div>`;
+  });
+  html += '</div>';
+  container.innerHTML = html;
+}
+loadSubmittedTestimonials();
+</script>
+</body>
+</html>

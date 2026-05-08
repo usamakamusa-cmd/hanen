@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' cdn.jsdelivr.net; img-src 'self' data:; font-src 'self' cdn.jsdelivr.net" />
+  <title>About Us | Haven of Hope Foundation Uganda</title>
+  <meta name="description" content="Learn about Haven of Hope Foundation Uganda — our vision, mission, history, leadership and the programs driving change for vulnerable children.">
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"/>
+  <style>
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+    .revealed { opacity: 1; transform: translateY(0); }
+
+    /* Foundation Logo Banner */
+    .logo-banner {
+      background: white;
+      padding: 50px 0 30px;
+      text-align: center;
+      border-bottom: 3px solid var(--light-gray);
+    }
+    .logo-banner-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    .logo-upload-box {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #f0fff0, #fff5f5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(26,122,26,0.12);
+    }
+    .logo-upload-box:hover { border-color: none; background: #fff5f5; }
+    .logo-upload-box .ph-icon { font-size: 3rem; margin-bottom: 8px; opacity: 0.45; }
+    .logo-upload-box .ph-label { font-size: 0.68rem; color: #888; text-align: center; padding: 0 14px; line-height: 1.4; }
+    #logoFileInput { display:none; }
+    #logoImg { width:100%; height:100%; object-fit:cover; border-radius:50%; display:none; }
+    .logo-banner-text h2 { font-size: 1.6rem; color: var(--green-dark); font-weight: 800; }
+    .logo-banner-text p { color: var(--red); font-style: italic; font-size: 0.95rem; font-weight: 600; }
+    .logo-banner-text small { color: #999; font-size: 0.75rem; display: block; margin-top: 6px; }
+
+    /* Programs grid */
+    .programs-five-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:18px; }
+    .prog5-card { background:white; border-radius:12px; padding:24px 16px; text-align:center; box-shadow:var(--shadow); transition:var(--transition); border-top:4px solid var(--green); }
+    .prog5-card:nth-child(even) { border-top-color:var(--red); }
+    .prog5-card:hover { transform:translateY(-6px); }
+    .prog5-icon { width:65px; height:65px; border-radius:50%; background:linear-gradient(135deg,var(--green-dark),var(--green-light)); display:flex; align-items:center; justify-content:center; margin:0 auto 14px; font-size:1.6rem; }
+    .prog5-card:nth-child(even) .prog5-icon { background:linear-gradient(135deg,var(--red-dark),var(--red-light)); }
+    .prog5-card h3 { font-size:0.9rem; color:var(--green-dark); margin-bottom:8px; }
+    .prog5-card:nth-child(even) h3 { color:var(--red-dark); }
+    .prog5-card p { font-size:0.78rem; color:#666; }
+
+    /* Values grid */
+    .values-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    .value-card { background:white; border-radius:12px; padding:30px; text-align:center; box-shadow:var(--shadow); }
+    .value-icon { font-size:2.5rem; margin-bottom:14px; }
+    .value-card h3 { color:var(--green-dark); margin-bottom:9px; }
+    .value-card p { color:#666; font-size:0.88rem; }
+
+    /* Timeline */
+    .timeline { position:relative; max-width:760px; margin:0 auto; }
+    .timeline::before { content:''; position:absolute; left:50%; top:0; bottom:0; width:3px; background:linear-gradient(to bottom,var(--green),var(--red)); transform:translateX(-50%); }
+    .timeline-item { display:flex; justify-content:flex-end; width:50%; padding-right:45px; position:relative; margin-bottom:38px; }
+    .timeline-item:nth-child(even) { justify-content:flex-start; padding-right:0; padding-left:45px; margin-left:50%; }
+    .timeline-dot { position:absolute; right:-10px; top:12px; width:20px; height:20px; background:var(--green); border-radius:50%; border:3px solid white; box-shadow:0 0 0 2px var(--green); }
+    .timeline-item:nth-child(even) .timeline-dot { left:-10px; right:auto; background:var(--red); box-shadow:0 0 0 2px var(--red); }
+    .timeline-content { background:white; border-radius:10px; padding:18px 22px; box-shadow:var(--shadow); border-left:4px solid var(--green); max-width:310px; }
+    .timeline-item:nth-child(even) .timeline-content { border-left:none; border-right:4px solid var(--red); }
+    .timeline-year { font-size:0.78rem; font-weight:700; color:var(--green); margin-bottom:5px; }
+    .timeline-item:nth-child(even) .timeline-year { color:var(--red); }
+    .timeline-content h3 { font-size:0.93rem; color:var(--dark-gray); margin-bottom:5px; }
+    .timeline-content p { font-size:0.82rem; color:#666; }
+
+    /* Org chart */
+    .org-level { display:flex; justify-content:center; margin-bottom:0; }
+    .org-level-items { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
+    .org-node { background:white; border-radius:10px; padding:12px 18px; box-shadow:var(--shadow); text-align:center; border-top:3px solid var(--green); font-size:0.85rem; font-weight:600; color:var(--green-dark); min-width:120px; }
+    .org-node.red { border-top-color:var(--red); color:var(--red-dark); }
+    .org-connector { width:2px; height:22px; background:#ccc; margin:0 auto; }
+
+    @media(max-width:992px) { .programs-five-grid{grid-template-columns:repeat(3,1fr);} }
+    @media(max-width:700px) {
+      .programs-five-grid{grid-template-columns:1fr 1fr;}
+      .values-grid{grid-template-columns:1fr 1fr;}
+      .timeline::before{left:20px;}
+      .timeline-item{width:100%;padding-right:0;padding-left:55px;justify-content:flex-start;}
+      .timeline-item:nth-child(even){margin-left:0;padding-left:55px;justify-content:flex-start;}
+      .timeline-dot{left:10px;right:auto;}
+      .timeline-item:nth-child(even) .timeline-dot{left:10px;}
+      .timeline-content{max-width:100%;}
+      .timeline-item:nth-child(even) .timeline-content{border-right:none;border-left:4px solid var(--red);}
+    }
+    @media(max-width:480px){
+      .programs-five-grid{grid-template-columns:1fr;}
+      .values-grid{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <nav class="navbar">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><img src="IMAGES/havenlogo.jpeg" alt="Haven of Hope Foundation Logo" style="width:100%; height:100%; border-radius:50%; object-fit:cover;"></div>
+        <div class="logo-text">
+          <h1>Haven of Hope Foundation</h1>
+          <span>Caring Today, Empowering Tomorrow</span>
+        </div>
+      </a>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="programs.html">Our Programs</a></li>
+        <li><a href="register-child.html">Register a Child</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="donate.html" class="btn-donate">Donate Now ❤️</a></li>
+        <li><a href="admin/login.html">Admin Login</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <h1>About Haven of Hope</h1>
+    <p>Our story, our leadership, our mission and the values that drive everything we do</p>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> <span>›</span> <span>About Us</span>
+    </div>
+  </div>
+</section>
+
+
+<section class="logo-banner">
+  <div class="container">
+    <div class="logo-banner-inner reveal">
+      <div class="logo-upload-box">
+        <img id="logoImg" src="IMAGES/havenlogo.jpeg" alt="Haven of Hope Foundation Logo" style="display:block;"/>
+      </div>
+      <div class="logo-banner-text">
+        <h2>Haven of Hope Foundation Uganda</h2>
+        <p>"Caring Today, Empowering Tomorrow"</p>
+        <small>Est. 22nd March 2022 · Founder: Kamusa Basharu</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================
+     VISION & MISSION
+     =================================================== -->
+<section style="padding:90px 0;background:var(--light-gray);">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2>Our Vision &amp; Mission</h2>
+      <p>Guided by purpose. Driven by compassion. Built for lasting change.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;" class="reveal">
+      <div style="background:linear-gradient(135deg,var(--green-dark),var(--green));color:white;border-radius:14px;padding:42px;text-align:center;">
+        <div style="font-size:3.5rem;margin-bottom:18px;"></div>
+        <h3 style="font-size:1.3rem;margin-bottom:14px;color:#ffdd44;text-transform:uppercase;letter-spacing:1px;">Our Vision</h3>
+        <p style="opacity:0.93;line-height:1.9;font-size:1rem;">To build a society where every child and vulnerable individual has
+           access to <strong style="color:#ffdd44;">care, opportunities and a hopeful future.</strong></p>
+      </div>
+      <div style="background:linear-gradient(135deg,var(--red-dark),var(--red));color:white;border-radius:14px;padding:42px;text-align:center;">
+        <div style="font-size:3.5rem;margin-bottom:18px;"></div>
+        <h3 style="font-size:1.3rem;margin-bottom:14px;color:#ffdd44;text-transform:uppercase;letter-spacing:1px;">Our Mission</h3>
+        <p style="opacity:0.93;line-height:1.9;font-size:1rem;">To provide <strong style="color:#ffdd44;">shelter, care, protection
+           and empowerment</strong> to vulnerable children and communities through sustainable programs in education, health, 
+           nutrition and social development.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================
+     DIRECTOR'S SPEECH — with large circular photo
+     =================================================== -->
+<section class="directors-speech-section">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2>Message from the Director</h2>
+      <p>The heart and soul behind Haven of Hope Foundation Uganda</p>
+    </div>
+    <div class="speech-grid reveal">
+      <!-- Photo Column -->
+      <div class="speech-photo-col">
+        <div class="director-large-photo" onclick="document.getElementById('directorPhotoInput').click()" title="Click to upload Director's photo" style="cursor:pointer;">
+          <img id="directorPhotoImg" src="" alt="Director Photo" style="display:none;"/>
+          <div class="photo-placeholder-inner" id="directorPhotoPlaceholder">
+            <div class="icon">👤</div>
+            <p><strong>Kamusa Basharu</strong><br>Click to upload<br>Director's photo</p>
+          </div>
+        </div>
+        <input type="file" id="directorPhotoInput" accept="image/*" style="display:none;" onchange="previewDirectorPhoto(event)"/>
+        <div class="director-name-tag">
+          <h3>Kamusa Basharu</h3>
+          <div class="role">Founder &amp; Director</div>
+          <div style="margin-top:14px;display:flex;flex-direction:column;gap:7px;">
+            <a href="tel:+256742792518" style="display:flex;align-items:center;gap:8px;color:var(--green-dark);font-size:0.85rem;font-weight:600;"><span style="width:28px;height:28px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:0.7rem;flex-shrink:0;"><i class="fas fa-phone"></i></span>+256 742-792-518</a>
+            <a href="tel:+256752064779" style="display:flex;align-items:center;gap:8px;color:var(--green-dark);font-size:0.85rem;font-weight:600;"><span style="width:28px;height:28px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:0.7rem;flex-shrink:0;"><i class="fas fa-phone"></i></span>+256 752-064-779</a>
+            <a href="mailto:havenhopefoundation22@gmail.com" style="display:flex;align-items:center;gap:8px;color:var(--green-dark);font-size:0.85rem;font-weight:600;word-break:break-all;"><span style="width:28px;height:28px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:0.7rem;flex-shrink:0;"><i class="fas fa-envelope"></i></span>havenhopefoundation22@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Speech Column -->
+      <div class="speech-content">
+        <h2>From Hardship to Hope.  The Story Behind the Foundation</h2>
+        <span class="speech-sub"><i class="fas fa-quote-left"></i> &nbsp;A personal message from Kamusa Basharu, Founder &amp; Director</span>
+
+        <p class="speech-para">
+          My name is <strong>Kamusa Basharu</strong>, and I am the Founder and Director of Haven of Hope Foundation Uganda.
+           I am a professional truck driver by occupation, and for many years I have driven roads across this country 
+           but the road that has mattered most to me is the one that led me to establish this Foundation.
+        </p>
+        <p class="speech-para">
+          I grew up in difficult circumstances. <strong>I know what it feels like to be a child with no one to turn to</strong>  no 
+          school fees, no food security, no medical carenand no one to tell you that tomorrow can be better than today.
+           Those experiences were painful, but they planted a seed in me. I told myself that if I ever had the means,
+            I would make sure other children do not have to suffer the way I did.
+        </p>
+        <p class="speech-para">
+          On <strong>22nd March 2022</strong>, that promise became a reality. 
+          We officially established Haven of Hope Foundation Uganda. We started with just <strong>34 children</strong> children who 
+          had nowhere safe to go, who lacked access to education and healthcare and whose futures looked uncertain. 
+          That number was small, but the determination behind it was immense.
+        </p>
+        <p class="speech-para">
+          Today, I am proud and humbled to share that <strong>we now care for over 200 children</strong>. These 
+          are children who now have shelter, nutritious meals, access to education, healthcare 
+          and opportunities that once seemed out of reach. Each child in our Foundation is not just a number,
+           they are a life being transformed, a future being built and a story of hope being written.
+        </p>
+        <p class="speech-para">
+          None of this was easy. As a truck driver, I have used my personal resources,
+           rallied friends, neighbors and volunteers and slowly built an organization that today stands
+            as a beacon of hope in our community. <strong>Our annual mega charity visit to Nakivale Refugee Camp</strong> is 
+            a testament to our belief that hope must be shared far and wide, not just with those near us but with the most 
+            vulnerable among us.
+        </p>
+        <p class="speech-para">
+          We have structured our programs around the five pillars that every vulnerable child needs most: <strong>shelter, 
+            healthcare, nutrition, education and social development.</strong> These are not just words, they are the daily reality
+             that our caretakers, welfare officers and volunteers work tirelessly to deliver.
+        </p>
+        <p class="speech-para">
+          To every donor, partner, volunteer and well-wisher <strong>thank you from the bottom of my heart.</strong> You are the
+           reason these children smile. And to those who are yet to join us, I kindly invite you with open arms to be part of this 
+           journey. Together, we will reach our goal of caring for over 1,000 children by 2030.
+        </p>
+
+        <div class="speech-sign">
+          <div class="sig-circle">KB</div>
+          <div class="sig-text">
+            <strong>Kamusa Basharu</strong>
+            <span>Founder &amp; Director, Haven of Hope Foundation Uganda</span>
+            <span style="color:var(--red);font-size:0.78rem;">Est. 22nd March 2022</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================
+     DEPUTY DIRECTOR'S MESSAGE
+     =================================================== -->
+<section class="deputy-speech-section" style="background:var(--light-gray);">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2>Message from the Deputy Director</h2>
+      <p>Commitment from our operations leadership</p>
+    </div>
+    <div class="deputy-speech-grid reveal">
+      <!-- Speech Column -->
+      <div class="speech-content">
+        <h2 style="color:var(--red-dark);">Strengthening the Vision, One Child at a Time</h2>
+        <span class="speech-sub" style="color:var(--green-dark);"><i class="fas fa-quote-left"></i> &nbsp;A message from Kamusa Usama, 
+          Deputy Director</span>
+
+        <p class="speech-para">
+          I am <strong>Kamusa Usama</strong>, Deputy Director of Haven of Hope Foundation Uganda. It is both an honor and a deep 
+          responsibility to serve alongside our Founder in this mission that is so close to both our hearts.
+        </p>
+        <p class="speech-para">
+          Every day I witness what happens when a child goes from having nothing to having <strong>a safe place to sleep, 
+            a meal to eat and a school to attend</strong>. The transformation is nothing short of extraordinary. That is what drives 
+            me, the daily proof that what we are doing works and that more of it is urgently needed.
+        </p>
+        <p class="speech-para">
+          My role is to ensure that our programs are <strong>delivered effectively, our children are protected</strong>, our staff and
+           volunteers are supported and our partners and donors receive the transparency and accountability they deserve. I work hand 
+           in hand with our health officers, welfare officers, caretakers and the entire team to make sure <strong>no child in our care 
+            is left behind.</strong>
+        </p>
+        <p class="speech-para">
+          We have grown from 34 to over <strong>250 children</strong>, and our goal of reaching 1,000+ is not a dream, it is a plan.
+           With the continued support of our community, donors and partners, <strong>Haven of Hope Foundation Uganda will keep growing, 
+            keep serving and keep changing lives.</strong>
+        </p>
+
+        <div class="speech-sign" style="border-top-color:var(--mid-gray);">
+          <div class="sig-circle" style="background:linear-gradient(135deg,var(--red-dark),var(--red));">KU</div>
+          <div class="sig-text">
+            <strong style="color:var(--red-dark);">Kamusa Usama</strong>
+            <span>Deputy Director, Haven of Hope Foundation Uganda</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo Column -->
+      <div class="speech-photo-col">
+        <div class="deputy-large-photo" onclick="document.getElementById('deputyPhotoInput').click()" title="Click to upload Deputy Director's photo" style="cursor:pointer;">
+          <img id="deputyPhotoImg" src="" alt="Deputy Director Photo" style="display:none;"/>
+          <div class="photo-placeholder-inner" id="deputyPhotoPlaceholder">
+            <div class="icon">👤</div>
+            <p><strong>Kamusa Usama</strong><br>Click to upload<br>Deputy Director's photo</p>
+          </div>
+        </div>
+        <input type="file" id="deputyPhotoInput" accept="image/*" style="display:none;" onchange="previewDeputyPhoto(event)"/>
+        <div class="director-name-tag" style="margin-top:16px;">
+          <h3 style="color:var(--red-dark);">Kamusa Usama</h3>
+          <div class="role" style="color:var(--green-dark);">Deputy Director</div>
+          <div style="margin-top:14px;display:flex;flex-direction:column;gap:7px;">
+            <a href="tel:+256789149250" style="display:flex;align-items:center;gap:8px;color:var(--red-dark);font-size:0.85rem;font-weight:600;"><span style="width:28px;height:28px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:0.7rem;flex-shrink:0;"><i class="fas fa-phone"></i></span>+256 789-149-250</a>
+            <a href="tel:+256774592855" style="display:flex;align-items:center;gap:8px;color:var(--red-dark);font-size:0.85rem;font-weight:600;"><span style="width:28px;height:28px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:0.7rem;flex-shrink:0;"><i class="fas fa-phone"></i></span>+256 774-592-855</a>
+            <a href="mailto:havenhopefoundation22@gmail.com" style="display:flex;align-items:center;gap:8px;color:var(--red-dark);font-size:0.85rem;font-weight:600;word-break:break-all;"><span style="width:28px;height:28px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:0.7rem;flex-shrink:0;"><i class="fas fa-envelope"></i></span>havenhopefoundation22@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================
+     LEADERSHIP CARDS (side-by-side quick view)
+     =================================================== -->
+<section class="leadership-section" style="background:white;">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2>Our Leadership</h2>
+      <p>The dedicated individuals steering Haven of Hope Foundation Uganda</p>
+    </div>
+    <div class="leadership-grid reveal">
+      <!-- Director Card -->
+      <div class="leader-card director-card">
+        <div class="leader-card-top">
+          <div class="leader-photo-circle">
+            <img id="leaderCardDirectorImg" src="" alt="" style="display:none;"/>
+            <div class="leader-photo-placeholder" id="leaderCardDirectorPH">
+              <div class="ph-icon">👤</div>
+              <div class="ph-text">Director's<br>Photo</div>
+            </div>
+          </div>
+          <h3>Kamusa Basharu</h3>
+          <div class="role-badge"><i class="fas fa-star"></i> &nbsp;Founder &amp; Director</div>
+        </div>
+        <div class="leader-card-body">
+          <p class="speech">"I built this foundation because I lived the struggle. No child should face the world without care,
+             shelter and a chance at education. Every child we serve is a promise I made to my younger self."</p>
+          <div class="leader-contacts">
+            <div class="contact-row"><span class="ci"><i class="fas fa-phone"></i></span><a href="tel:+256742792518">+256 742-792-518</a></div>
+            <div class="contact-row"><span class="ci"><i class="fas fa-phone"></i></span><a href="tel:+256 789149250">+256 789-149-250</a></div>
+            <div class="contact-row"><span class="ci"><i class="fas fa-envelope"></i></span><a href="mailto:havenhopefoundation22@gmail.com">havenhopefoundation22@gmail.com</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deputy Director Card -->
+      <div class="leader-card deputy-card">
+        <div class="leader-card-top">
+          <div class="leader-photo-circle">
+            <img id="leaderCardDeputyImg" src="" alt="" style="display:none;"/>
+            <div class="leader-photo-placeholder" id="leaderCardDeputyPH">
+              <div class="ph-icon">👤</div>
+              <div class="ph-text">Deputy Director's<br>Photo</div>
+            </div>
+          </div>
+          <h3>Kamusa Usama</h3>
+          <div class="role-badge"><i class="fas fa-shield-alt"></i> &nbsp;Deputy Director</div>
+        </div>
+        <div class="leader-card-body">
+          <p class="speech">"My mission is to ensure that every program we run delivers real, measurable impact in the lives of
+             our children. 
+            Together with our team, we make sure no child in our care is ever left behind."</p>
+          <div class="leader-contacts">
+            <div class="contact-row"><span class="ci"><i class="fas fa-phone"></i></span><a href="tel:+256752064779">+256 752-064-779</a></div>
+            <div class="contact-row"><span class="ci"><i class="fas fa-phone"></i></span><a href="tel:+256774592855">+256 774-592-855</a></div>
+            <div class="contact-row"><span class="ci"><i class="fas fa-envelope"></i></span><a href="mailto:havenhopefoundation22@gmail.com">havenhopefoundation22@gmail.com</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================
+     OUR 5 PROGRAMS
+     =================================================== -->
+<section style="padding:90px 0;background:var(--light-gray);">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2>Our Five Core Programs</h2>
+      <p>Every program addresses a critical need in the lives of vulnerable children and communities.</p>
+    </div>
+    <div class="programs-five-grid reveal">
+      <div class="prog5-card">
+        <div class="prog5-icon"><i class="fas fa-home" style="color:white;"></i></div>
+        <h3>Shelter</h3>
+        <p>Safe, secure housing for vulnerable children, ensuring every child has a protected place to call home.</p>
+      </div>
+      <div class="prog5-card">
+        <div class="prog5-icon"><i class="fas fa-heartbeat" style="color:white;"></i></div>
+        <h3>Healthcare</h3>
+        <p>Medical support, health screenings, vaccinations and mental health services for all registered children.</p>
+      </div>
+      <div class="prog5-card">
+        <div class="prog5-icon"><i class="fas fa-utensils" style="color:white;"></i></div>
+        <h3>Nutrition</h3>
+        <p>Daily nutritious meals, food security programs and nutritional education for children and families.</p>
+      </div>
+      <div class="prog5-card">
+        <div class="prog5-icon"><i class="fas fa-book-open" style="color:white;"></i></div>
+        <h3>Education</h3>
+        <p>School fees, scholastic materials, tutoring and special learning support to keep every child in school.</p>
+      </div>
+      <div class="prog5-card">
+        <div class="prog5-icon"><i class="fas fa-hands-helping" style="color:white;"></i></div>
+        <h3>Social Development</h3>
+        <p>Life skills, youth empowerment, family counseling and community outreach initiatives for lasting change.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:35px;" class="reveal">
+      <a href="programs.html" class="btn btn-green"><i class="fas fa-th-list"></i> View Full Program Details</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================
+     GOALS & OBJECTIVES
+     =================================================== -->
+<section style="padding:90px 0;background:white;">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2>Goals &amp; Objectives</h2>
+      <p>Clear, measurable targets that guide our programs and track our impact year after year.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:36px;" class="reveal">
+      <div style="background:var(--light-gray);border-radius:14px;padding:36px;border-top:4px solid var(--green);">
+        <h3 style="color:var(--green-dark);margin-bottom:20px;font-size:1.1rem;display:flex;align-items:center;gap:10px;"><i class="fas fa-bullseye" style="color:var(--red);"></i> Our Goals</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:13px;">
+          <li style="display:flex;align-items:flex-start;gap:10px;color:#555;font-size:0.9rem;"><span style="color:var(--green);font-size:1rem;flex-shrink:0;margin-top:2px;"><i class="fas fa-check-circle"></i></span>Host and care for over <strong>1,000 vulnerable children</strong> by 2032</li>
+          <li style="display:flex;align-items:flex-start;gap:10px;color:#555;font-size:0.9rem;"><span style="color:var(--green);font-size:1rem;flex-shrink:0;margin-top:2px;"><i class="fas fa-check-circle"></i></span>Provide <strong>shelter, nutrition and healthcare</strong> to every registered child</li>
+          <li style="display:flex;align-items:flex-start;gap:10px;color:#555;font-size:0.9rem;"><span style="color:var(--green);font-size:1rem;flex-shrink:0;margin-top:2px;"><i class="fas fa-check-circle"></i></span>Conduct continuous <strong>community outreach</strong> in under-served areas</li>
+          <li style="display:flex;align-items:flex-start;gap:10px;color:#555;font-size:0.9rem;"><span style="color:var(--green);font-size:1rem;flex-shrink:0;margin-top:2px;"><i class="fas fa-check-circle"></i></span>Organize one <strong>mega charity visit to Nakivale Refugee Camp</strong> annually</li>
+          <li style="display:flex;align-items:flex-start;gap:10px;color:#555;font-size:0.9rem;"><span style="color:var(--green);font-size:1rem;flex-shrink:0;margin-top:2px;"><i class="fas fa-check-circle"></i></span>Build <strong>sustainable partnerships</strong> with local and international donors</li>
+        </ul>
+      </div>
+      <div style="background:var(--light-gray);border-radius:14px;padding:36px;border-top:4px solid var(--red);">
+        <h3 style="color:var(--red-dark);margin-bottom:20px;font-size:1.1rem;display:flex;align-items:center;gap:10px;"><i class="fas fa-list-check" style="color:var(--green);"></i> Our Objectives</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:13px;">
+          <li style="display:flex;align-items:flex-start;gap:10px;color:#555;font-size:0.9rem;"><span style="color:var(--red);font-size:0.9rem;flex-shrink:0;margin-top:2px;"><i class="fas fa-arrow-right"></i></span>Increase the number of supported children every year</li>
+          <li style="display:flex;align-items:flex-start;gap:10px;color:#555;font-size:0.9rem;"><span style="color:var(--red);font-size:0.9rem;flex-shrink:0;margin-top:2px;"><i class="fas fa-arrow-right"></i></span>Provide access to education, scholastic materials and learning support</li>
+          <li style="display:flex;align-items:flex-start;gap:10px;color:#555;font-size:0.9rem;"><span style="color:var(--red);font-size:0.9rem;flex-shrink:0;margin-top:2px;"><i class="fas fa-arrow-right"></i></span>Improve community health awareness and primary healthcare access</li>
+          <li style="display:flex;align-items:flex-start;gap:10px;color:#555;font-size:0.9rem;"><span style="color:var(--red);font-size:0.9rem;flex-shrink:0;margin-top:2px;"><i class="fas fa-arrow-right"></i></span>Ensure nutritional food security for every child in our care</li>
+          <li style="display:flex;align-items:flex-start;gap:10px;color:#555;font-size:0.9rem;"><span style="color:var(--red);font-size:0.9rem;flex-shrink:0;margin-top:2px;"><i class="fas fa-arrow-right"></i></span>Empower youth and families through social development programs</li>
+          <li style="display:flex;align-items:flex-start;gap:10px;color:#555;font-size:0.9rem;"><span style="color:var(--red);font-size:0.9rem;flex-shrink:0;margin-top:2px;"><i class="fas fa-arrow-right"></i></span>Strengthen donor engagement and organizational capacity</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================
+     CORE VALUES
+     =================================================== -->
+<section style="padding:90px 0;background:var(--light-gray);">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2>Our Core Values</h2>
+      <p>The principles that guide every decision we make and every life we touch.</p>
+    </div>
+    <div class="values-grid reveal">
+      <div class="value-card">
+        <div class="value-icon"></div>
+        <h3>Compassion</h3>
+        <p>We approach every child and family with genuine empathy, love and a deep commitment to their well-being and dignity.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"></div>
+        <h3>Integrity</h3>
+        <p>We maintain full transparency in our operations and finances, reporting to all donors and stakeholders with honesty.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"></div>
+        <h3>Sustainability</h3>
+        <p>We build programs designed for long-term impact, ensuring lasting change beyond short-term relief and aid.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"></div>
+        <h3>Community</h3>
+        <p>We work hand in hand with local communities, empowering them to drive change from within their own neighborhoods.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"></div>
+        <h3>Empowerment</h3>
+        <p>We don't just provide aid, we create opportunities and build capacity for self-reliance and lasting independence.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"></div>
+        <h3>Accountability</h3>
+        <p>We are responsible stewards of every resource entrusted to us, measured by real, visible impact in our community.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================
+     10-YEAR ROADMAP TIMELINE
+     =================================================== -->
+<section style="padding:90px 0;background:white;">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2>10-Year Roadmap</h2>
+      <p>Our phased plan for sustainable growth from 34 children in 2022 to 1,000+ by 2032.</p>
+    </div>
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">March 2022 — Year 1</div>
+          <h3>Foundation &amp; Launch</h3>
+          <p>Established March 22nd with 34 children. Built core team and organizational structure.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">2022–2024</div>
+          <h3>Growth to 250+ Children</h3>
+          <p>Caring for over <strong>80+ children</strong>. Launched all 5 programs: shelter, healthcare, nutrition,
+             education &amp; social development.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">2025–2026(Current)</div>
+          <h3>Strengthen &amp; Build</h3>
+          <p>Strengthen organizational structure, grow to 320+ children, build local partnerships.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">2027–2028</div>
+          <h3>Expand Programs</h3>
+          <p>Expand to 400+ children. Establish regular community outreach and Nakivale annual charity event.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">2029–2030</div>
+          <h3>Regional Scale</h3>
+          <p>Scale to regional level. Support 600–800 children. Strengthen international partnerships.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">Years 9–10 (2031–2032)</div>
+          <h3>1,000+ Children &amp; Sustainability</h3>
+          <p>Achieve 1,000+ children under care. Institutionalize annual Nakivale event. Long-term funding systems.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================
+     ORGANIZATIONAL CHART
+     =================================================== -->
+<section style="padding:80px 0;background:var(--light-gray);">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2>Organizational Structure</h2>
+      <p>Our leadership ensures efficiency, accountability and sustainable delivery of all programs.</p>
+    </div>
+    <div style="max-width:700px;margin:0 auto;" class="reveal">
+      <div class="org-level"><div class="org-level-items"><div class="org-node red"><i class="fas fa-users"></i> Board of Governors</div></div></div>
+      <div class="org-connector"></div>
+      <div class="org-level"><div class="org-level-items"><div class="org-node"><i class="fas fa-user-tie"></i> Director<br><small style="font-weight:400;color:#888;font-size:0.75rem;">Kamusa Basharu</small></div></div></div>
+      <div class="org-connector"></div>
+      <div class="org-level"><div class="org-level-items"><div class="org-node red"><i class="fas fa-user-shield"></i> Deputy Director<br><small style="font-weight:400;color:#888;font-size:0.75rem;">Kamusa Usama</small></div></div></div>
+      <div class="org-connector"></div>
+      <div class="org-level"><div class="org-level-items"><div class="org-node"><i class="fas fa-tasks"></i> Programs Manager</div></div></div>
+      <div class="org-connector"></div>
+      <div class="org-level"><div class="org-level-items">
+        <div class="org-node red"><i class="fas fa-heartbeat"></i> Health Officer</div>
+        <div class="org-node" style="border-top-color:var(--green-light);"><i class="fas fa-child"></i> Welfare Officers (x2)</div>
+      </div></div>
+      <div class="org-connector"></div>
+      <div class="org-level"><div class="org-level-items"><div class="org-node" style="border-top-color:var(--green-light);"><i class="fas fa-hands"></i> Caretakers (x3)</div></div></div>
+      <div class="org-connector"></div>
+      <div class="org-level"><div class="org-level-items"><div class="org-node red"><i class="fas fa-hand-holding-heart"></i> Volunteers</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Be Part of the Change</h2>
+    <p>Support our mission to reach 1,000 children by 2032. Every contribution of time, resources or money  changes lives.</p>
+    <div class="cta-btns">
+      <a href="donate.html" class="btn btn-secondary"><i class="fas fa-donate"></i> Donate Now</a>
+      <a href="register-child.html" class="btn" style="background:white;color:var(--red);"><i class="fas fa-child"></i> Register a Child</a>
+      <a href="contact.html" class="btn" style="background:rgba(255,255,255,0.15);color:white;border:2px solid rgba(255,255,255,0.5);"><i class="fas fa-envelope"></i> Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-top">
+          <div class="footer-logo">
+            <img src="IMAGES/havenlogo.jpeg" alt="Haven of Hope Foundation Logo">
+          </div>
+          <div class="footer-brand-copy">
+            <h3>Haven of Hope Foundation</h3>
+            <p class="footer-motto">Caring Today, Empowering Tomorrow</p>
+          </div>
+        </div>
+        <p>Supporting vulnerable children and communities through shelter, healthcare, education and social development.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="about.html"><i class="fas fa-chevron-right"></i> About</a></li>
+          <li><a href="programs.html"><i class="fas fa-chevron-right"></i> Programs</a></li>
+          <li><a href="register-child.html"><i class="fas fa-chevron-right"></i> Register a Child</a></li>
+          <li><a href="donate.html"><i class="fas fa-chevron-right"></i> Donate</a></li>
+          <li><a href="testimonials.html"><i class="fas fa-chevron-right"></i> Testimonials</a></li>
+          <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-programs">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="programs.html"><i class="fas fa-home"></i> Shelter</a></li>
+          <li><a href="programs.html"><i class="fas fa-heartbeat"></i> Healthcare</a></li>
+          <li><a href="programs.html"><i class="fas fa-utensils"></i> Nutrition</a></li>
+          <li><a href="programs.html"><i class="fas fa-book-open"></i> Education</a></li>
+          <li><a href="programs.html"><i class="fas fa-hands-helping"></i> Social Development</a></li>
+          <li><a href="programs.html"><i class="fas fa-globe-africa"></i> Nakivale Outreach</a></li>
+        </ul>
+      </div>
+      <div class="footer-developer-contact">
+        <h4>Developed By:</h4>
+        <div class="profile-card profile-card-developer">
+          <div class="footer-initials">KU</div>
+          <div class="profile-info">
+            <strong>Kamusa Usama</strong>
+            <span>IT Professional</span>
+            <a href="https://wa.me/256752064779" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            <a href="tel:+256752064779"><i class="fas fa-phone"></i> +256 752 064 779</a>
+            <a href="mailto:usamakamusa@gmail.com"><i class="fas fa-envelope"></i> usamakamusa@gmail.com</a>
+          </div>
+        </div>
+        <div class="footer-channels">
+          <span>Our Channels</span>
+          <div class="channel-icons">
+            <a href="#" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i></a>
+            <a href="#" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="X" target="_blank" rel="noopener noreferrer"><i class="fab fa-x"></i></a>
+            <a href="#" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <span>&copy; 2026 Haven of Hope Foundation Uganda. All rights reserved.</span>
+      <span>Designed & Built by Kamusa Usama</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+// Logo upload preview
+function previewLogo(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    document.getElementById('logoImg').src = e.target.result;
+    document.getElementById('logoImg').style.display = 'block';
+    document.getElementById('logoPlaceholder').style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+// Director photo preview — syncs all instances
+function previewDirectorPhoto(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const src = e.target.result;
+    // Large photo
+    const bigImg = document.getElementById('directorPhotoImg');
+    if (bigImg) { bigImg.src = src; bigImg.style.display = 'block'; document.getElementById('directorPhotoPlaceholder').style.display = 'none'; }
+    // Leader card
+    const cardImg = document.getElementById('leaderCardDirectorImg');
+    if (cardImg) { cardImg.src = src; cardImg.style.display = 'block'; document.getElementById('leaderCardDirectorPH').style.display = 'none'; }
+  };
+  reader.readAsDataURL(file);
+}
+
+// Deputy photo preview — syncs all instances
+function previewDeputyPhoto(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const src = e.target.result;
+    const bigImg = document.getElementById('deputyPhotoImg');
+    if (bigImg) { bigImg.src = src; bigImg.style.display = 'block'; document.getElementById('deputyPhotoPlaceholder').style.display = 'none'; }
+    const cardImg = document.getElementById('leaderCardDeputyImg');
+    if (cardImg) { cardImg.src = src; cardImg.style.display = 'block'; document.getElementById('leaderCardDeputyPH').style.display = 'none'; }
+  };
+  reader.readAsDataURL(file);
+}
+</script>
+</body>
+</html>

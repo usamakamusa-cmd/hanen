@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Haven of Hope Foundation Uganda</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .section-panel { display:none; }
+    .section-panel.active { display:block; }
+    .action-btns { display:flex; gap:6px; flex-wrap:wrap; }
+  </style>
+</head>
+<body class="admin-body">
+
+<div class="admin-layout">
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-brand">
+      <img src="../IMAGES/havenlogo.jpeg" alt="Haven of Hope Foundation Logo" style="width: 50px; height: auto; margin-bottom: 8px;">
+      <h2>Haven of Hope<br>Foundation Uganda</h2>
+      <p>Admin Portal</p>
+    </div>
+    <nav class="admin-nav">
+      <div class="admin-nav-item active" onclick="showSection('dashboard')" id="nav-dashboard">
+        <span class="nav-icon"><i class="fas fa-tachometer-alt"></i></span> Dashboard
+      </div>
+      <div class="admin-nav-item" onclick="showSection('children')" id="nav-children">
+        <span class="nav-icon"><i class="fas fa-child"></i></span> Child Registrations
+      </div>
+      <div class="admin-nav-item" onclick="showSection('donors')" id="nav-donors">
+        <span class="nav-icon"><i class="fas fa-donate"></i></span> Donors &amp; Partners
+      </div>
+      <div class="admin-nav-item" onclick="showSection('testimonials')" id="nav-testimonials">
+        <span class="nav-icon"><i class="fas fa-comments"></i></span> Testimonials
+      </div>
+      <div class="admin-nav-item" onclick="showSection('messages')" id="nav-messages">
+        <span class="nav-icon"><i class="fas fa-envelope"></i></span> Messages
+      </div>
+      <div class="admin-nav-item" onclick="showSection('reports')" id="nav-reports">
+        <span class="nav-icon"><i class="fas fa-chart-bar"></i></span> Reports
+      </div>
+      <div style="margin-top:20px;border-top:1px solid rgba(255,255,255,0.12);padding-top:15px;">
+        <div class="admin-nav-item" onclick="window.open('../index.html','_blank')">
+          <span class="nav-icon"><i class="fas fa-globe"></i></span> View Website
+        </div>
+        <div class="admin-nav-item" onclick="adminLogout()">
+          <span class="nav-icon"><i class="fas fa-sign-out-alt"></i></span> Logout
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <button id="sidebarToggle" style="background:none;border:none;cursor:pointer;font-size:1.3rem;color:var(--green-dark);display:none;" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <h2 id="pageTitle"><i class="fas fa-tachometer-alt"></i> Dashboard</h2>
+      </div>
+      <div class="admin-user">
+        <span id="currentTime" style="font-size:0.8rem;color:#999;"></span>
+        <div class="avatar" id="adminAvatar">A</div>
+        <span id="adminName">Administrator</span>
+        <a href="login.html" style="font-size:0.8rem;color:var(--red);margin-left:8px;" onclick="adminLogout()"><i class="fas fa-sign-out-alt"></i></a>
+      </div>
+    </div>
+
+    <div class="admin-content">
+
+      <!-- ===== DASHBOARD SECTION ===== -->
+      <div class="section-panel active" id="panel-dashboard">
+        <!-- Stats Grid -->
+        <div class="admin-stat-grid">
+          <div class="admin-stat-card">
+            <div class="stat-icon-box green"><i class="fas fa-child"></i></div>
+            <div class="admin-stat-info"><strong id="stat-children">0</strong><span>Registered Children</span></div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="stat-icon-box red"><i class="fas fa-donate"></i></div>
+            <div class="admin-stat-info"><strong id="stat-donors">0</strong><span>Donors &amp; Partners</span></div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="stat-icon-box blue"><i class="fas fa-envelope"></i></div>
+            <div class="admin-stat-info"><strong id="stat-messages">0</strong><span>Messages Received</span></div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="stat-icon-box orange"><i class="fas fa-comments"></i></div>
+            <div class="admin-stat-info"><strong id="stat-testimonials">0</strong><span>Testimonials</span></div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:24px;">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h3><i class="fas fa-chart-pie"></i> Children by Program</h3>
+            </div>
+            <div class="admin-card-body" style="height:260px;">
+              <canvas id="programChart"></canvas>
+            </div>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h3><i class="fas fa-chart-bar"></i> Donor Support Types</h3>
+            </div>
+            <div class="admin-card-body" style="height:260px;">
+              <canvas id="donorChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Children -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3><i class="fas fa-child"></i> Recent Child Registrations</h3>
+            <button class="btn-sm btn-view" onclick="showSection('children')">View All</button>
+          </div>
+          <div class="admin-card-body">
+            <table class="admin-table" id="recentChildrenTable">
+              <thead>
+                <tr>
+                  <th>Reg. No.</th><th>Child Name</th><th>Age</th><th>Parent/Guardian</th><th>Date</th><th>Status</th><th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="recentChildrenBody">
+                <tr><td colspan="7" style="text-align:center;color:#999;padding:20px;">No registrations yet. <a href="../register-child.html" style="color:var(--green);">Register a child</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Recent Donors -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3><i class="fas fa-donate"></i> Recent Donors</h3>
+            <button class="btn-sm btn-view" onclick="showSection('donors')">View All</button>
+          </div>
+          <div class="admin-card-body">
+            <table class="admin-table" id="recentDonorsTable">
+              <thead>
+                <tr>
+                  <th>Ref. No.</th><th>Name</th><th>Type</th><th>Date</th><th>Status</th><th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="recentDonorsBody">
+                <tr><td colspan="6" style="text-align:center;color:#999;padding:20px;">No donors yet. <a href="../donate.html" style="color:var(--green);">View Donate page</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== CHILDREN SECTION ===== -->
+      <div class="section-panel" id="panel-children">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3><i class="fas fa-child"></i> All Child Registrations</h3>
+            <div class="filters-bar">
+              <input type="text" class="search-input" id="childSearch" placeholder="🔍 Search by name..." oninput="filterChildren()"/>
+              <select class="filter-select" id="childStatusFilter" onchange="filterChildren()">
+                <option value="">All Status</option>
+                <option value="Pending">Pending</option>
+                <option value="Approved">Approved</option>
+                <option value="Active">Active</option>
+              </select>
+              <button class="btn-sm btn-approve" onclick="exportData('children')"><i class="fas fa-download"></i> Export CSV</button>
+            </div>
+          </div>
+          <div class="admin-card-body">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Reg. No.</th><th>Child Name</th><th>Age</th><th>Gender</th><th>Parent/Guardian</th><th>Phone</th><th>Programs</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="allChildrenBody">
+                <tr><td colspan="10" style="text-align:center;color:#999;padding:20px;">No registrations found.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== DONORS SECTION ===== -->
+      <div class="section-panel" id="panel-donors">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3><i class="fas fa-donate"></i> Donors, Partners &amp; Commitments</h3>
+            <div class="filters-bar">
+              <input type="text" class="search-input" id="donorSearch" placeholder="🔍 Search by name..." oninput="filterDonors()"/>
+              <select class="filter-select" id="donorTypeFilter" onchange="filterDonors()">
+                <option value="">All Types</option>
+                <option value="donation_commitment">Donation</option>
+                <option value="donor_registration">Registration</option>
+                <option value="partnership_application">Partnership</option>
+              </select>
+              <button class="btn-sm btn-approve" onclick="exportData('donors')"><i class="fas fa-download"></i> Export CSV</button>
+            </div>
+          </div>
+          <div class="admin-card-body">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Ref. No.</th><th>Name</th><th>Phone</th><th>Email</th><th>Type</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="allDonorsBody">
+                <tr><td colspan="8" style="text-align:center;color:#999;padding:20px;">No donors found.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== TESTIMONIALS SECTION ===== -->
+      <div class="section-panel" id="panel-testimonials">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3><i class="fas fa-comments"></i> Submitted Testimonials</h3>
+            <div class="filters-bar">
+              <select class="filter-select" id="testiStatusFilter" onchange="filterTestimonials()">
+                <option value="">All Status</option>
+                <option value="Pending Review">Pending Review</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+          <div class="admin-card-body">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Name</th><th>Role</th><th>Rating</th><th>Story (Preview)</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="allTestimonialsBody">
+                <tr><td colspan="7" style="text-align:center;color:#999;padding:20px;">No testimonials submitted yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== MESSAGES SECTION ===== -->
+      <div class="section-panel" id="panel-messages">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3><i class="fas fa-envelope"></i> Contact Messages</h3>
+            <div class="filters-bar">
+              <input type="text" class="search-input" id="msgSearch" placeholder="🔍 Search..." oninput="filterMessages()"/>
+              <select class="filter-select" id="msgStatusFilter" onchange="filterMessages()">
+                <option value="">All</option>
+                <option value="Unread">Unread</option>
+                <option value="Read">Read</option>
+                <option value="Replied">Replied</option>
+              </select>
+            </div>
+          </div>
+          <div class="admin-card-body">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Name</th><th>Phone</th><th>Email</th><th>Subject</th><th>Message (Preview)</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="allMessagesBody">
+                <tr><td colspan="8" style="text-align:center;color:#999;padding:20px;">No messages yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== REPORTS SECTION ===== -->
+      <div class="section-panel" id="panel-reports">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:24px;">
+          <div class="admin-card">
+            <div class="admin-card-header"><h3><i class="fas fa-chart-line"></i> Monthly Overview</h3></div>
+            <div class="admin-card-body" style="height:300px;">
+              <canvas id="monthlyChart"></canvas>
+            </div>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-header"><h3><i class="fas fa-chart-doughnut"></i> Status Distribution</h3></div>
+            <div class="admin-card-body" style="height:300px;">
+              <canvas id="statusChart"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-header"><h3><i class="fas fa-file-alt"></i> Foundation Summary Report</h3></div>
+          <div class="admin-card-body">
+            <div id="summaryReport"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- VIEW DETAIL MODAL -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">Record Details</h3>
+      <button class="modal-close" onclick="closeModal('detailModal')">×</button>
+    </div>
+    <div class="modal-body" id="modalContent"></div>
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+// Auth check
+if (sessionStorage.getItem('hoh_admin_logged') !== 'true') {
+  window.location.href = 'login.html';
+}
+
+// Set admin name
+const adminUser = sessionStorage.getItem('hoh_admin_user') || 'Admin';
+document.getElementById('adminName').textContent = adminUser;
+document.getElementById('adminAvatar').textContent = adminUser.charAt(0).toUpperCase();
+
+// Real-time clock
+function updateClock() {
+  document.getElementById('currentTime').textContent = new Date().toLocaleString();
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// Sidebar toggle for mobile
+function toggleSidebar() {
+  document.getElementById('adminSidebar').classList.toggle('open');
+}
+if (window.innerWidth <= 768) {
+  document.getElementById('sidebarToggle').style.display = 'block';
+}
+
+// Section switching
+function showSection(section) {
+  document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.admin-nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('panel-' + section).classList.add('active');
+  document.getElementById('nav-' + section).classList.add('active');
+  const titles = { dashboard:'Dashboard', children:'Child Registrations', donors:'Donors & Partners', testimonials:'Testimonials', messages:'Messages', reports:'Reports' };
+  document.getElementById('pageTitle').innerHTML = '<i class="fas fa-circle"></i> ' + titles[section];
+  loadSectionData(section);
+}
+
+function adminLogout() {
+  sessionStorage.removeItem('hoh_admin_logged');
+  sessionStorage.removeItem('hoh_admin_user');
+  window.location.href = 'login.html';
+}
+
+// Load data from localStorage
+function getData(key) {
+  return JSON.parse(localStorage.getItem(key) || '[]');
+}
+function saveData(key, data) {
+  localStorage.setItem(key, JSON.stringify(data));
+}
+
+function loadDashboard() {
+  const children = getData('hoh_children');
+  const donors = getData('hoh_donors');
+  const messages = getData('hoh_messages');
+  const testimonials = getData('hoh_testimonials');
+
+  document.getElementById('stat-children').textContent = children.length;
+  document.getElementById('stat-donors').textContent = donors.length;
+  document.getElementById('stat-messages').textContent = messages.length;
+  document.getElementById('stat-testimonials').textContent = testimonials.length;
+
+  // Recent children table
+  const recentChildren = children.slice(-5).reverse();
+  const rcBody = document.getElementById('recentChildrenBody');
+  if (recentChildren.length > 0) {
+    rcBody.innerHTML = recentChildren.map(c => `
+      <tr>
+        <td><small>${c.id}</small></td>
+        <td><strong>${c.child_name}</strong></td>
+        <td>${c.age || '—'}</td>
+        <td>${c.parent_name}</td>
+        <td>${c.reg_date}</td>
+        <td><span class="badge ${statusBadge(c.status)}">${c.status}</span></td>
+        <td><button class="btn-sm btn-view" onclick="viewRecord('children','${c.id}')"><i class="fas fa-eye"></i></button></td>
+      </tr>
+    `).join('');
+  } else {
+    rcBody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#999;padding:20px;">No registrations yet.</td></tr>';
+  }
+
+  // Recent donors table
+  const recentDonors = donors.slice(-5).reverse();
+  const rdBody = document.getElementById('recentDonorsBody');
+  if (recentDonors.length > 0) {
+    rdBody.innerHTML = recentDonors.map(d => `
+      <tr>
+        <td><small>${d.id}</small></td>
+        <td><strong>${d.name}</strong></td>
+        <td>${typeLabel(d.type)}</td>
+        <td>${d.date}</td>
+        <td><span class="badge ${statusBadge(d.status)}">${d.status}</span></td>
+        <td><button class="btn-sm btn-view" onclick="viewRecord('donors','${d.id}')"><i class="fas fa-eye"></i></button></td>
+      </tr>
+    `).join('');
+  } else {
+    rdBody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#999;padding:20px;">No donors yet.</td></tr>';
+  }
+
+  drawCharts(children, donors);
+}
+
+function loadSectionData(section) {
+  if (section === 'dashboard') { loadDashboard(); return; }
+  if (section === 'children') loadChildrenTable();
+  if (section === 'donors') loadDonorsTable();
+  if (section === 'testimonials') loadTestimonialsTable();
+  if (section === 'messages') loadMessagesTable();
+  if (section === 'reports') loadReports();
+}
+
+function loadChildrenTable(filter = '', status = '') {
+  const children = getData('hoh_children');
+  const body = document.getElementById('allChildrenBody');
+  let filtered = children.filter(c => {
+    const matchSearch = !filter || c.child_name.toLowerCase().includes(filter.toLowerCase()) || c.parent_name.toLowerCase().includes(filter.toLowerCase());
+    const matchStatus = !status || c.status === status;
+    return matchSearch && matchStatus;
+  });
+  if (filtered.length === 0) {
+    body.innerHTML = '<tr><td colspan="10" style="text-align:center;color:#999;padding:20px;">No records found.</td></tr>';
+    return;
+  }
+  body.innerHTML = filtered.reverse().map(c => `
+    <tr>
+      <td><small>${c.id}</small></td>
+      <td><strong>${c.child_name}</strong></td>
+      <td>${c.age || '—'}</td>
+      <td>${c.gender}</td>
+      <td>${c.parent_name}</td>
+      <td>${c.parent_phone}</td>
+      <td><small>${c.programs || '—'}</small></td>
+      <td>${c.reg_date}</td>
+      <td><span class="badge ${statusBadge(c.status)}">${c.status}</span></td>
+      <td class="action-btns">
+        <button class="btn-sm btn-view" onclick="viewRecord('children','${c.id}')"><i class="fas fa-eye"></i></button>
+        <button class="btn-sm btn-approve" onclick="updateStatus('children','${c.id}','Approved')" title="Approve"><i class="fas fa-check"></i></button>
+        <button class="btn-sm btn-delete" onclick="deleteRecord('children','${c.id}')" title="Delete"><i class="fas fa-trash"></i></button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function loadDonorsTable(filter = '', type = '') {
+  const donors = getData('hoh_donors');
+  const body = document.getElementById('allDonorsBody');
+  let filtered = donors.filter(d => {
+    const matchSearch = !filter || d.name.toLowerCase().includes(filter.toLowerCase());
+    const matchType = !type || d.type === type;
+    return matchSearch && matchType;
+  });
+  if (filtered.length === 0) {
+    body.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#999;padding:20px;">No records found.</td></tr>';
+    return;
+  }
+  body.innerHTML = filtered.reverse().map(d => `
+    <tr>
+      <td><small>${d.id}</small></td>
+      <td><strong>${d.name}</strong></td>
+      <td>${d.phone || '—'}</td>
+      <td>${d.email || '—'}</td>
+      <td>${typeLabel(d.type)}</td>
+      <td>${d.date}</td>
+      <td><span class="badge ${statusBadge(d.status)}">${d.status}</span></td>
+      <td class="action-btns">
+        <button class="btn-sm btn-view" onclick="viewRecord('donors','${d.id}')"><i class="fas fa-eye"></i></button>
+        <button class="btn-sm btn-approve" onclick="updateStatus('donors','${d.id}','Approved')" title="Approve"><i class="fas fa-check"></i></button>
+        <button class="btn-sm btn-delete" onclick="deleteRecord('donors','${d.id}')" title="Delete"><i class="fas fa-trash"></i></button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function loadTestimonialsTable(statusFilter = '') {
+  const testimonials = getData('hoh_testimonials');
+  const body = document.getElementById('allTestimonialsBody');
+  let filtered = testimonials.filter(t => !statusFilter || t.status === statusFilter);
+  if (filtered.length === 0) {
+    body.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#999;padding:20px;">No testimonials found.</td></tr>';
+    return;
+  }
+  body.innerHTML = filtered.reverse().map((t, i) => `
+    <tr>
+      <td><strong>${t.name}</strong></td>
+      <td>${t.role || '—'}</td>
+      <td>${'★'.repeat(parseInt(t.rating||5))}</td>
+      <td><small>${(t.story||'').substring(0,80)}...</small></td>
+      <td>${t.date}</td>
+      <td><span class="badge ${statusBadge(t.status)}">${t.status}</span></td>
+      <td class="action-btns">
+        <button class="btn-sm btn-view" onclick="viewTestimonial(${testimonials.indexOf(t)})"><i class="fas fa-eye"></i></button>
+        <button class="btn-sm btn-approve" onclick="approveTestimonial(${testimonials.indexOf(t)})" title="Approve & Publish"><i class="fas fa-check"></i> Approve</button>
+        <button class="btn-sm btn-delete" onclick="deleteTestimonial(${testimonials.indexOf(t)})"><i class="fas fa-trash"></i></button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function loadMessagesTable(filter = '', status = '') {
+  const messages = getData('hoh_messages');
+  const body = document.getElementById('allMessagesBody');
+  let filtered = messages.filter(m => {
+    const matchSearch = !filter || m.name.toLowerCase().includes(filter.toLowerCase()) || m.subject.toLowerCase().includes(filter.toLowerCase());
+    const matchStatus = !status || m.status === status;
+    return matchSearch && matchStatus;
+  });
+  if (filtered.length === 0) {
+    body.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#999;padding:20px;">No messages found.</td></tr>';
+    return;
+  }
+  body.innerHTML = filtered.reverse().map((m, i) => `
+    <tr style="${m.status === 'Unread' ? 'background:#fffde7;' : ''}">
+      <td><strong>${m.name}</strong></td>
+      <td>${m.phone}</td>
+      <td>${m.email || '—'}</td>
+      <td>${m.subject}</td>
+      <td><small>${(m.message||'').substring(0,60)}...</small></td>
+      <td>${m.date}</td>
+      <td><span class="badge ${m.status==='Unread'?'badge-orange':m.status==='Replied'?'badge-green':'badge-blue'}">${m.status}</span></td>
+      <td class="action-btns">
+        <button class="btn-sm btn-view" onclick="viewMessage(${messages.indexOf(m)})"><i class="fas fa-eye"></i> Read</button>
+        <button class="btn-sm btn-delete" onclick="deleteMessage(${messages.indexOf(m)})"><i class="fas fa-trash"></i></button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function loadReports() {
+  const children = getData('hoh_children');
+  const donors = getData('hoh_donors');
+  const messages = getData('hoh_messages');
+  const testimonials = getData('hoh_testimonials');
+
+  document.getElementById('summaryReport').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px;">
+      <div style="background:var(--light-gray);border-radius:8px;padding:20px;">
+        <h4 style="color:var(--green-dark);margin-bottom:12px;">Children Summary</h4>
+        <p>Total Registrations: <strong>${children.length}</strong></p>
+        <p>Pending: <strong>${children.filter(c=>c.status==='Pending').length}</strong></p>
+        <p>Approved: <strong>${children.filter(c=>c.status==='Approved').length}</strong></p>
+        <p>Active: <strong>${children.filter(c=>c.status==='Active').length}</strong></p>
+      </div>
+      <div style="background:var(--light-gray);border-radius:8px;padding:20px;">
+        <h4 style="color:var(--red-dark);margin-bottom:12px;">Donors Summary</h4>
+        <p>Total Donors: <strong>${donors.length}</strong></p>
+        <p>Donations: <strong>${donors.filter(d=>d.type==='donation_commitment').length}</strong></p>
+        <p>Registrations: <strong>${donors.filter(d=>d.type==='donor_registration').length}</strong></p>
+        <p>Partnerships: <strong>${donors.filter(d=>d.type==='partnership_application').length}</strong></p>
+      </div>
+      <div style="background:var(--light-gray);border-radius:8px;padding:20px;">
+        <h4 style="color:var(--green-dark);margin-bottom:12px;">Communications</h4>
+        <p>Total Messages: <strong>${messages.length}</strong></p>
+        <p>Unread: <strong>${messages.filter(m=>m.status==='Unread').length}</strong></p>
+        <p>Testimonials: <strong>${testimonials.length}</strong></p>
+        <p>Pending Review: <strong>${testimonials.filter(t=>t.status==='Pending Review').length}</strong></p>
+      </div>
+      <div style="background:var(--light-gray);border-radius:8px;padding:20px;">
+        <h4 style="color:var(--red-dark);margin-bottom:12px;">Quick Actions</h4>
+        <p><button class="btn-sm btn-approve" onclick="window.open('../register-child.html','_blank')" style="margin-bottom:6px;width:100%;"><i class="fas fa-plus"></i> Register New Child</button></p>
+        <p><button class="btn-sm btn-view" onclick="window.open('../donate.html','_blank')" style="margin-bottom:6px;width:100%;"><i class="fas fa-donate"></i> Add Donor</button></p>
+        <p><button class="btn-sm btn-approve" onclick="exportAll()" style="width:100%;"><i class="fas fa-download"></i> Export All Data</button></p>
+      </div>
+    </div>
+  `;
+
+  // Draw charts
+  drawMonthlyChart(children, donors);
+  drawStatusChart(children);
+}
+
+function drawCharts(children, donors) {
+  // Programs chart
+  const ctx1 = document.getElementById('programChart');
+  if (!ctx1) return;
+  const educCount = children.filter(c => c.programs && c.programs.includes('Education')).length;
+  const healthCount = children.filter(c => c.programs && c.programs.includes('Health')).length;
+  const recCount = children.filter(c => c.programs && c.programs.includes('Recreation')).length;
+  const otherCount = Math.max(0, children.length - educCount - healthCount - recCount);
+
+  new Chart(ctx1, {
+    type: 'doughnut',
+    data: {
+      labels: ['Education', 'Health & Nutrition', 'Recreation', 'Other'],
+      datasets: [{ data: [educCount || 5, healthCount || 3, recCount || 4, otherCount || 2], backgroundColor: ['#37a1ff','#CC0000','#8ddcff','#990000'] }]
+    },
+    options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'bottom' } } }
+  });
+
+  // Donor type chart
+  const ctx2 = document.getElementById('donorChart');
+  if (!ctx2) return;
+  const donationCount = donors.filter(d => d.type === 'donation_commitment').length;
+  const regCount = donors.filter(d => d.type === 'donor_registration').length;
+  const partnerCount = donors.filter(d => d.type === 'partnership_application').length;
+
+  new Chart(ctx2, {
+    type: 'bar',
+    data: {
+      labels: ['Donations', 'Registrations', 'Partnerships'],
+      datasets: [{ label: 'Count', data: [donationCount, regCount, partnerCount], backgroundColor: ['#CC0000','#37a1ff','#8ddcff'] }]
+    },
+    options: { responsive:true, maintainAspectRatio:false, scales:{ y:{ beginAtZero:true, ticks:{ stepSize:1 } } }, plugins:{ legend:{ display:false } } }
+  });
+}
+
+function drawMonthlyChart(children, donors) {
+  const ctx = document.getElementById('monthlyChart');
+  if (!ctx) return;
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+      datasets: [
+        { label:'Children', data:[3,5,7,4,8,6,9,11,7,8,10,children.length], borderColor:'#37a1ff', tension:0.4, fill:false },
+        { label:'Donors', data:[1,2,3,2,4,3,5,6,4,5,7,donors.length], borderColor:'#CC0000', tension:0.4, fill:false }
+      ]
+    },
+    options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'bottom' } } }
+  });
+}
+
+function drawStatusChart(children) {
+  const ctx = document.getElementById('statusChart');
+  if (!ctx) return;
+  const pending = children.filter(c=>c.status==='Pending').length;
+  const approved = children.filter(c=>c.status==='Approved').length;
+  const active = children.filter(c=>c.status==='Active').length;
+  new Chart(ctx, {
+    type: 'pie',
+    data: {
+      labels: ['Pending','Approved','Active'],
+      datasets: [{ data:[pending||3, approved||2, active||1], backgroundColor:['#ffc107','#37a1ff','#CC0000'] }]
+    },
+    options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'bottom' } } }
+  });
+}
+
+// Filters
+function filterChildren() {
+  loadChildrenTable(document.getElementById('childSearch').value, document.getElementById('childStatusFilter').value);
+}
+function filterDonors() {
+  loadDonorsTable(document.getElementById('donorSearch').value, document.getElementById('donorTypeFilter').value);
+}
+function filterTestimonials() {
+  loadTestimonialsTable(document.getElementById('testiStatusFilter').value);
+}
+function filterMessages() {
+  loadMessagesTable(document.getElementById('msgSearch').value, document.getElementById('msgStatusFilter').value);
+}
+
+// View record modal
+function viewRecord(type, id) {
+  const data = getData('hoh_' + (type === 'children' ? 'children' : 'donors'));
+  const record = data.find(r => r.id === id);
+  if (!record) return;
+
+  let html = '<div>';
+  Object.entries(record).forEach(([key, val]) => {
+    if (val && key !== 'type') {
+      const label = key.replace(/_/g,' ').replace(/\b\w/g, l => l.toUpperCase());
+      html += `<div class="detail-row"><span class="detail-label">${label}:</span><span class="detail-value">${val}</span></div>`;
+    }
+  });
+
+  if (type === 'children') {
+    html += `<div style="margin-top:18px;display:flex;gap:10px;">
+      <button class="btn-sm btn-approve" onclick="updateStatus('children','${id}','Approved');closeModal('detailModal')"><i class="fas fa-check"></i> Approve</button>
+      <button class="btn-sm btn-approve" style="background:#e3f2fd;color:#1565c0;" onclick="updateStatus('children','${id}','Active');closeModal('detailModal')"><i class="fas fa-user-check"></i> Mark Active</button>
+      <button class="btn-sm btn-delete" onclick="deleteRecord('children','${id}');closeModal('detailModal')"><i class="fas fa-trash"></i> Delete</button>
+    </div>`;
+  }
+
+  html += '</div>';
+  document.getElementById('modalTitle').textContent = type === 'children' ? '👶 Child Registration Details' : '💛 Donor/Partner Details';
+  document.getElementById('modalContent').innerHTML = html;
+  openModal('detailModal');
+}
+
+function viewTestimonial(index) {
+  const testimonials = getData('hoh_testimonials');
+  const t = testimonials[index];
+  if (!t) return;
+  document.getElementById('modalTitle').textContent = '💬 Testimonial Details';
+  document.getElementById('modalContent').innerHTML = `
+    <div class="detail-row"><span class="detail-label">Name:</span><span class="detail-value">${t.name}</span></div>
+    <div class="detail-row"><span class="detail-label">Location:</span><span class="detail-value">${t.location || '—'}</span></div>
+    <div class="detail-row"><span class="detail-label">Role:</span><span class="detail-value">${t.role || '—'}</span></div>
+    <div class="detail-row"><span class="detail-label">Rating:</span><span class="detail-value">${'★'.repeat(parseInt(t.rating||5))}</span></div>
+    <div class="detail-row"><span class="detail-label">Story:</span><span class="detail-value" style="font-style:italic;">"${t.story}"</span></div>
+    <div class="detail-row"><span class="detail-label">Date:</span><span class="detail-value">${t.date}</span></div>
+    <div class="detail-row"><span class="detail-label">Status:</span><span class="detail-value"><span class="badge ${statusBadge(t.status)}">${t.status}</span></span></div>
+    <div style="margin-top:18px;display:flex;gap:10px;">
+      <button class="btn-sm btn-approve" onclick="approveTestimonial(${index});closeModal('detailModal')"><i class="fas fa-check"></i> Approve & Publish</button>
+      <button class="btn-sm btn-delete" onclick="deleteTestimonial(${index});closeModal('detailModal')"><i class="fas fa-trash"></i> Delete</button>
+    </div>
+  `;
+  openModal('detailModal');
+}
+
+function viewMessage(index) {
+  const messages = getData('hoh_messages');
+  const m = messages[index];
+  if (!m) return;
+  // Mark as read
+  m.status = 'Read';
+  saveData('hoh_messages', messages);
+  loadMessagesTable();
+
+  document.getElementById('modalTitle').textContent = '📧 Message Details';
+  document.getElementById('modalContent').innerHTML = `
+    <div class="detail-row"><span class="detail-label">From:</span><span class="detail-value"><strong>${m.name}</strong></span></div>
+    <div class="detail-row"><span class="detail-label">Phone:</span><span class="detail-value">${m.phone}</span></div>
+    <div class="detail-row"><span class="detail-label">Email:</span><span class="detail-value">${m.email || '—'}</span></div>
+    <div class="detail-row"><span class="detail-label">Subject:</span><span class="detail-value">${m.subject}</span></div>
+    <div class="detail-row"><span class="detail-label">Date:</span><span class="detail-value">${m.date}</span></div>
+    <div style="background:var(--light-gray);border-radius:8px;padding:18px;margin:14px 0;">
+      <p style="color:#444;line-height:1.7;">${m.message}</p>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <a href="mailto:${m.email}?subject=Re: ${m.subject}" class="btn-sm btn-approve"><i class="fas fa-reply"></i> Reply via Email</a>
+      <a href="tel:${m.phone}" class="btn-sm btn-view"><i class="fas fa-phone"></i> Call Back</a>
+      <button class="btn-sm btn-delete" onclick="deleteMessage(${index});closeModal('detailModal')"><i class="fas fa-trash"></i> Delete</button>
+    </div>
+  `;
+  openModal('detailModal');
+}
+
+// Update status
+function updateStatus(type, id, newStatus) {
+  const key = 'hoh_' + (type === 'children' ? 'children' : 'donors');
+  const data = getData(key);
+  const idx = data.findIndex(r => r.id === id);
+  if (idx >= 0) {
+    data[idx].status = newStatus;
+    saveData(key, data);
+    if (type === 'children') loadChildrenTable();
+    else loadDonorsTable();
+    loadDashboard();
+  }
+}
+
+function deleteRecord(type, id) {
+  if (!confirm('Are you sure you want to delete this record?')) return;
+  const key = 'hoh_' + (type === 'children' ? 'children' : 'donors');
+  let data = getData(key);
+  data = data.filter(r => r.id !== id);
+  saveData(key, data);
+  if (type === 'children') loadChildrenTable();
+  else loadDonorsTable();
+  loadDashboard();
+}
+
+function approveTestimonial(index) {
+  let testimonials = getData('hoh_testimonials');
+  testimonials[index].status = 'Approved';
+  saveData('hoh_testimonials', testimonials);
+  loadTestimonialsTable();
+}
+
+function deleteTestimonial(index) {
+  if (!confirm('Delete this testimonial?')) return;
+  let testimonials = getData('hoh_testimonials');
+  testimonials.splice(index, 1);
+  saveData('hoh_testimonials', testimonials);
+  loadTestimonialsTable();
+}
+
+function deleteMessage(index) {
+  if (!confirm('Delete this message?')) return;
+  let messages = getData('hoh_messages');
+  messages.splice(index, 1);
+  saveData('hoh_messages', messages);
+  loadMessagesTable();
+}
+
+// CSV Export
+function exportData(type) {
+  const data = getData('hoh_' + (type === 'children' ? 'children' : 'donors'));
+  if (data.length === 0) { alert('No data to export.'); return; }
+  const headers = Object.keys(data[0]);
+  const csv = [headers.join(','), ...data.map(row => headers.map(h => '"' + (row[h] || '') + '"').join(','))].join('\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'hoh_' + type + '_' + new Date().toISOString().split('T')[0] + '.csv';
+  a.click();
+}
+
+function exportAll() {
+  exportData('children');
+  setTimeout(() => exportData('donors'), 500);
+}
+
+// Helpers
+function statusBadge(status) {
+  const map = { 'Pending':'badge-orange','Approved':'badge-green','Active':'badge-green','Registered':'badge-green','Pending Review':'badge-orange','Under Review':'badge-orange','Rejected':'badge-red','Read':'badge-blue','Unread':'badge-orange','Replied':'badge-green' };
+  return map[status] || 'badge-blue';
+}
+function typeLabel(type) {
+  const map = { donation_commitment:'💛 Donation', donor_registration:'📝 Registration', partnership_application:'🤝 Partnership' };
+  return map[type] || type;
+}
+
+// Initial load
+loadDashboard();
+</script>
+</body>
+</html>

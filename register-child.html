@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register a Child | Haven of Hope Foundation Uganda</title>
+  <meta name="description" content="Register a child with Haven of Hope Foundation Uganda. Complete the child registration form online.">
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"/>
+  <style>
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+    .revealed { opacity: 1; transform: translateY(0); }
+    .steps-bar { display:flex;justify-content:center;align-items:center;gap:0;margin-bottom:40px;flex-wrap:nowrap; }
+    .step { display:flex;flex-direction:column;align-items:center;gap:6px; }
+    .step-circle { width:40px;height:40px;border-radius:50%;background:var(--mid-gray);color:#999;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem;transition:var(--transition); }
+    .step.active .step-circle { background:var(--green);color:white; }
+    .step.done .step-circle { background:var(--green-dark);color:white; }
+    .step-label { font-size:0.72rem;color:#999;font-weight:600;white-space:nowrap;text-align:center; }
+    .step.active .step-label, .step.done .step-label { color:var(--green-dark); }
+    .step-connector { width:60px;height:2px;background:var(--mid-gray);margin-bottom:20px;flex-shrink:0; }
+    .step-connector.done { background:var(--green-dark); }
+    .form-step { display:none; }
+    .form-step.active { display:block; }
+    .step-nav { display:flex;justify-content:space-between;margin-top:30px;padding-top:20px;border-top:1px solid var(--mid-gray); }
+    .reg-confirmation { background:linear-gradient(135deg,var(--green-dark),var(--green));color:white;border-radius:12px;padding:50px;text-align:center;display:none; }
+    .reg-confirmation.show { display:block; }
+    .reg-confirmation .big-icon { font-size:5rem;margin-bottom:20px; }
+    .reg-confirmation h2 { font-size:1.8rem;margin-bottom:12px; }
+    .reg-confirmation p { opacity:0.9;margin-bottom:6px; }
+    .reg-number { background:rgba(255,255,255,0.2);border-radius:8px;padding:14px 24px;display:inline-block;font-size:1.3rem;font-weight:800;color:#ffdd44;margin:15px 0;letter-spacing:1px; }
+    .print-slip { background:white;border-radius:10px;padding:28px;margin-top:25px;color:var(--text);text-align:left;max-width:600px;margin-left:auto;margin-right:auto; }
+    .print-slip h3 { text-align:center;color:var(--green-dark);margin-bottom:5px; }
+    .print-slip .slip-header { text-align:center;border-bottom:2px solid var(--mid-gray);padding-bottom:12px;margin-bottom:16px; }
+    .print-slip .slip-header img { display:block; margin:0 auto 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .print-slip .slip-row { display:flex;gap:8px;margin-bottom:8px;font-size:0.85rem; }
+    .print-slip .slip-label { font-weight:700;color:var(--green-dark);min-width:180px;flex-shrink:0; }
+    .print-slip .slip-value { color:#555; }
+    @media(max-width:600px) { .step-connector { width:30px; } .steps-bar { gap:0; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav class="navbar">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><img src="IMAGES/havenlogo.jpeg" alt="Haven of Hope Foundation Logo" style="width:100%; height:100%; border-radius:50%; object-fit:cover;"></div>
+        <div class="logo-text"><h1>Haven of Hope Foundation</h1><span>Caring Today, Empowering Tomorrow</span></div>
+      </a>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="programs.html">Our Programs</a></li>
+        <li><a href="register-child.html" class="active">Register a Child</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="donate.html" class="btn-donate">Donate Now ❤️</a></li>
+        <li><a href="admin/login.html">Admin Login</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <h1>Register a Child</h1>
+    <p>Complete the official child registration form to enroll a child in our Foundation's programs</p>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> <span>›</span> <span>Register a Child</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHY REGISTER -->
+<section style="padding:60px 0;background:var(--light-gray);">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:900px;margin:0 auto;" class="reveal">
+      <div style="text-align:center;padding:20px;background:white;border-radius:10px;box-shadow:var(--shadow);border-bottom:3px solid var(--green);">
+        <div style="font-size:2rem;margin-bottom:10px;"></div>
+        <h4 style="color:var(--green-dark);font-size:0.9rem;">Education Access</h4>
+        <p style="color:#666;font-size:0.8rem;margin-top:5px;">School fees and materials support</p>
+      </div>
+      <div style="text-align:center;padding:20px;background:white;border-radius:10px;box-shadow:var(--shadow);border-bottom:3px solid var(--red);">
+        <div style="font-size:2rem;margin-bottom:10px;"></div>
+        <h4 style="color:var(--red-dark);font-size:0.9rem;">Health Care</h4>
+        <p style="color:#666;font-size:0.8rem;margin-top:5px;">Medical support and nutrition</p>
+      </div>
+      <div style="text-align:center;padding:20px;background:white;border-radius:10px;box-shadow:var(--shadow);border-bottom:3px solid var(--green);">
+        <div style="font-size:2rem;margin-bottom:10px;"></div>
+        <h4 style="color:var(--green-dark);font-size:0.9rem;">Protection</h4>
+        <p style="color:#666;font-size:0.8rem;margin-top:5px;">Safe, caring environment</p>
+      </div>
+      <div style="text-align:center;padding:20px;background:white;border-radius:10px;box-shadow:var(--shadow);border-bottom:3px solid var(--red);">
+        <div style="font-size:2rem;margin-bottom:10px;"></div>
+        <h4 style="color:var(--red-dark);font-size:0.9rem;">Recreation</h4>
+        <p style="color:#666;font-size:0.8rem;margin-top:5px;">Sports and creative activities</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTRATION FORM -->
+<section class="form-section" style="background:white;">
+  <div class="container">
+    <div class="form-wrapper reveal" style="max-width:900px;">
+      <div class="form-header">
+        <img src="IMAGES/havenlogo.jpeg" alt="Haven of Hope Foundation Logo" style="width:80px; height:80px; border-radius:50%; object-fit:cover; display:block; margin:0 auto 20px;">
+        <h2><i class="fas fa-child"></i> CHILD REGISTRATION FORM</h2>
+        <p>Haven of Hope Foundation Uganda   Official Child Enrollment</p>
+      </div>
+      <div class="form-body">
+        <div id="formAlert" class="alert"></div>
+
+        <!-- STEP INDICATOR -->
+        <div class="steps-bar" id="stepsBar">
+          <div class="step active" id="step-ind-1">
+            <div class="step-circle">1</div>
+            <div class="step-label">Child Info</div>
+          </div>
+          <div class="step-connector" id="conn-1"></div>
+          <div class="step" id="step-ind-2">
+            <div class="step-circle">2</div>
+            <div class="step-label">Parent/Guardian</div>
+          </div>
+          <div class="step-connector" id="conn-2"></div>
+          <div class="step" id="step-ind-3">
+            <div class="step-circle">3</div>
+            <div class="step-label">Health</div>
+          </div>
+          <div class="step-connector" id="conn-3"></div>
+          <div class="step" id="step-ind-4">
+            <div class="step-circle">4</div>
+            <div class="step-label">Education</div>
+          </div>
+          <div class="step-connector" id="conn-4"></div>
+          <div class="step" id="step-ind-5">
+            <div class="step-circle">5</div>
+            <div class="step-label">Programs</div>
+          </div>
+          <div class="step-connector" id="conn-5"></div>
+          <div class="step" id="step-ind-6">
+            <div class="step-circle">6</div>
+            <div class="step-label">Emergency</div>
+          </div>
+          <div class="step-connector" id="conn-6"></div>
+          <div class="step" id="step-ind-7">
+            <div class="step-circle">7</div>
+            <div class="step-label">Declaration</div>
+          </div>
+        </div>
+
+        <!-- STEP 1: CHILD INFO -->
+        <div class="form-step active" id="step-1">
+          <div class="form-section-title">1. Child Information</div>
+          <div class="form-group">
+            <label>Full Name of Child <span style="color:red">*</span></label>
+            <input type="text" id="c_fullname" placeholder="Child's full name" required/>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Date of Birth <span style="color:red">*</span></label>
+              <input type="date" id="c_dob" required/>
+            </div>
+            <div class="form-group">
+              <label>Age</label>
+              <input type="number" id="c_age" placeholder="Auto-calculated" readonly style="background:#f0f0f0;"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Gender <span style="color:red">*</span></label>
+            <div class="radio-group">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="radio" name="c_gender" value="Male" required/> ♂ Male</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="radio" name="c_gender" value="Female"/> ♀ Female</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="radio" name="c_gender" value="Other"/> Other: <input type="text" id="c_gender_other" placeholder="Specify" style="width:120px;margin-left:8px;padding:4px 8px;border:1px solid #ddd;border-radius:4px;"/></label>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Place of Birth</label>
+              <input type="text" id="c_place_birth" placeholder="Town/village, district"/>
+            </div>
+            <div class="form-group">
+              <label>Current Address / Location <span style="color:red">*</span></label>
+              <input type="text" id="c_current_address" placeholder="Current address or location" required/>
+            </div>
+          </div>
+          <div class="step-nav">
+            <span></span>
+            <button type="button" class="btn btn-green" onclick="nextStep(1)"><i class="fas fa-arrow-right"></i> Next: Parent Info</button>
+          </div>
+        </div>
+
+        <!-- STEP 2: PARENT/GUARDIAN -->
+        <div class="form-step" id="step-2">
+          <div class="form-section-title">2. Parent/Guardian Information</div>
+          <div class="form-group">
+            <label>Full Name of Parent / Guardian <span style="color:red">*</span></label>
+            <input type="text" id="pg_fullname" placeholder="Full name" required/>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Relationship to Child <span style="color:red">*</span></label>
+              <select id="pg_relationship" required>
+                <option value="">Select</option>
+                <option value="Father">Father</option>
+                <option value="Mother">Mother</option>
+                <option value="Guardian">Guardian</option>
+                <option value="Grandparent">Grandparent</option>
+                <option value="Uncle/Aunt">Uncle/Aunt</option>
+                <option value="Sibling">Sibling</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Phone Number <span style="color:red">*</span></label>
+              <input type="tel" id="pg_phone" placeholder="+256 700 000 000" required/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="pg_email" placeholder="optional@email.com"/>
+            </div>
+            <div class="form-group">
+              <label>Physical Address <span style="color:red">*</span></label>
+              <input type="text" id="pg_address" placeholder="Physical address" required/>
+            </div>
+          </div>
+          <div class="step-nav">
+            <button type="button" class="btn btn-secondary" onclick="prevStep(2)" style="background:#e0e0e0;color:#333;border:none;"><i class="fas fa-arrow-left"></i> Back</button>
+            <button type="button" class="btn btn-green" onclick="nextStep(2)"><i class="fas fa-arrow-right"></i> Next: Health</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: HEALTH -->
+        <div class="form-step" id="step-3">
+          <div class="form-section-title">3. Health Information</div>
+          <div class="form-group">
+            <label>Any Known Medical Conditions</label>
+            <textarea id="h_conditions" rows="2" placeholder="List any known medical conditions or 'None'"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Allergies (if any)</label>
+            <input type="text" id="h_allergies" placeholder="e.g. Peanuts, penicillin or 'None'"/>
+          </div>
+          <div class="form-group">
+            <label>Vaccination Status <span style="color:red">*</span></label>
+            <div class="radio-group">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="radio" name="h_vaccination" value="Up-to-date" required/>Up-to-date</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="radio" name="h_vaccination" value="Partially vaccinated"/>Partially vaccinated</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="radio" name="h_vaccination" value="Not vaccinated"/>Not vaccinated</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Current Medications (if any)</label>
+            <input type="text" id="h_medications" placeholder="List current medications or 'None'"/>
+          </div>
+          <div class="step-nav">
+            <button type="button" class="btn btn-secondary" onclick="prevStep(3)" style="background:#e0e0e0;color:#333;border:none;"><i class="fas fa-arrow-left"></i> Back</button>
+            <button type="button" class="btn btn-green" onclick="nextStep(3)"><i class="fas fa-arrow-right"></i> Next: Education</button>
+          </div>
+        </div>
+
+        <!-- STEP 4: EDUCATION -->
+        <div class="form-step" id="step-4">
+          <div class="form-section-title">4. Educational Information</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Current School / Learning Center</label>
+              <input type="text" id="e_school" placeholder="School or learning center name"/>
+            </div>
+            <div class="form-group">
+              <label>Class / Grade Level</label>
+              <select id="e_class">
+                <option value=""> Select </option>
+                <option value="Pre-school">Pre-school / Nursery</option>
+                <option value="Primary 1">Primary 1</option>
+                <option value="Primary 2">Primary 2</option>
+                <option value="Primary 3">Primary 3</option>
+                <option value="Primary 4">Primary 4</option>
+                <option value="Primary 5">Primary 5</option>
+                <option value="Primary 6">Primary 6</option>
+                <option value="Primary 7">Primary 7</option>
+                <option value="Senior 1">Senior 1</option>
+                <option value="Senior 2">Senior 2</option>
+                <option value="Senior 3">Senior 3</option>
+                <option value="Senior 4">Senior 4</option>
+                <option value="Senior 5">Senior 5</option>
+                <option value="Senior 6">Senior 6</option>
+                 <option value="University">University </option>
+                <option value="Out of school">Out of school</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Any Special Learning Needs</label>
+            <textarea id="e_special_needs" rows="2" placeholder="Describe any special learning needs or 'None'"></textarea>
+          </div>
+          <div class="step-nav">
+            <button type="button" class="btn btn-secondary" onclick="prevStep(4)" style="background:#e0e0e0;color:#333;border:none;"><i class="fas fa-arrow-left"></i> Back</button>
+            <button type="button" class="btn btn-green" onclick="nextStep(4)"><i class="fas fa-arrow-right"></i>Next: Programs</button>
+          </div>
+        </div>
+
+        <!-- STEP 5: PROGRAMS -->
+        <div class="form-step" id="step-5">
+          <div class="form-section-title">5. Program Participation</div>
+          <p style="color:#666;font-size:0.9rem;margin-bottom:18px;">Please tick the programs you would like the child to participate in:</p>
+          <div class="form-group">
+            <div class="checkbox-group" style="display:flex;flex-direction:column;gap:12px;">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="p_education_prog"/> <i class="fas fa-book-open" style="color:var(--green);"></i>Education Support Program</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="p_health_prog"/> <i class="fas fa-heartbeat" style="color:var(--red);"></i>Health &amp; Nutrition Program</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="p_recreation_prog"/> <i class="fas fa-running" style="color:var(--green);"></i>Recreational / Extracurricular Activities</label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="p_other_prog"/> <i class="fas fa-plus" style="color:var(--red);"></i> Other: <input type="text" id="p_other_prog_text" placeholder="Specify..." style="width:200px;margin-left:8px;padding:4px 8px;border:1px solid #ddd;border-radius:4px;"/></label>
+            </div>
+          </div>
+          <div class="step-nav">
+            <button type="button" class="btn btn-secondary" onclick="prevStep(5)" style="background:#e0e0e0;color:#333;border:none;"><i class="fas fa-arrow-left"></i> Back</button>
+            <button type="button" class="btn btn-green" onclick="nextStep(5)"><i class="fas fa-arrow-right"></i> Next: Emergency Contacts</button>
+          </div>
+        </div>
+
+        <!-- STEP 6: EMERGENCY CONTACTS -->
+        <div class="form-step" id="step-6">
+          <div class="form-section-title">6. Emergency Contacts</div>
+          <p style="color:#666;font-size:0.88rem;margin-bottom:18px;">Please provide at least one emergency contact other than the parent/guardian above.</p>
+          <div style="background:var(--light-gray);border-radius:8px;padding:20px;margin-bottom:20px;">
+            <strong style="color:var(--green-dark);font-size:0.9rem;">Emergency Contact 1</strong>
+            <div class="form-row" style="margin-top:12px;">
+              <div class="form-group">
+                <label>Name <span style="color:red">*</span></label>
+                <input type="text" id="ec1_name" placeholder="Full name" required/>
+              </div>
+              <div class="form-group">
+                <label>Relationship</label>
+                <input type="text" id="ec1_relationship" placeholder="e.g. Uncle, Aunt, Neighbour"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Phone Number <span style="color:red">*</span></label>
+              <input type="tel" id="ec1_phone" placeholder="+256 700 000 000" required/>
+            </div>
+          </div>
+          <div style="background:var(--light-gray);border-radius:8px;padding:20px;">
+            <strong style="color:var(--green-dark);font-size:0.9rem;">Emergency Contact 2 (Optional)</strong>
+            <div class="form-row" style="margin-top:12px;">
+              <div class="form-group">
+                <label>Name</label>
+                <input type="text" id="ec2_name" placeholder="Full name"/>
+              </div>
+              <div class="form-group">
+                <label>Relationship</label>
+                <input type="text" id="ec2_relationship" placeholder="e.g. Uncle, Aunt, Neighbour"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" id="ec2_phone" placeholder="+256 700 000 000"/>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:18px;">
+            <label>Additional Notes</label>
+            <textarea id="additional_notes" rows="3" placeholder="Any additional information about the child that would be helpful for the Foundation to know..."></textarea>
+          </div>
+          <div class="step-nav">
+            <button type="button" class="btn btn-secondary" onclick="prevStep(6)" style="background:#e0e0e0;color:#333;border:none;"><i class="fas fa-arrow-left"></i> Back</button>
+            <button type="button" class="btn btn-green" onclick="nextStep(6)"><i class="fas fa-arrow-right"></i> Next: Declaration</button>
+          </div>
+        </div>
+
+        <!-- STEP 7: DECLARATION -->
+        <div class="form-step" id="step-7">
+          <div class="form-section-title">7. Declaration</div>
+          <div style="background:var(--light-gray);border-radius:8px;padding:22px;margin-bottom:22px;">
+            <p style="color:#555;font-size:0.92rem;line-height:1.8;">
+              I/We confirm that the information provided above is accurate to the best of our knowledge 
+              and agree to allow <strong>Haven of Hope Foundation Uganda</strong> to include the child in its 
+              programs and services. We understand that all information provided will be kept confidential and
+               used only for the Foundation's operations.
+            </p>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Parent / Guardian Name <span style="color:red">*</span></label>
+              <input type="text" id="decl_name" placeholder="Full name (print)" required/>
+            </div>
+            <div class="form-group">
+              <label>Date <span style="color:red">*</span></label>
+              <input type="date" id="decl_date" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label style="display:flex;align-items:flex-start;gap:10px;font-weight:400;">
+              <input type="checkbox" id="decl_agree" required style="margin-top:3px;"/>
+              <span>I confirm all information provided is accurate and I agree to the terms above. I consent
+                 to Haven of Hope Foundation Uganda storing and using this information for program delivery purposes.</span>
+            </label>
+          </div>
+          <div style="background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:14px;margin-bottom:18px;">
+            <p style="font-size:0.82rem;color:#666;"><i class="fas fa-info-circle" style="color:#f0a500;"></i> <strong>Note:</strong> Physical
+               signature will be required upon in-person verification. This online submission creates an initial record for processing.</p>
+          </div>
+          <div class="step-nav">
+            <button type="button" class="btn btn-secondary" onclick="prevStep(7)" style="background:#e0e0e0;color:#333;border:none;"><i class="fas fa-arrow-left"></i> Back</button>
+            <button type="button" class="btn btn-primary" onclick="submitRegistration()" style="padding:13px 40px;font-size:1rem;">
+              <i class="fas fa-check-circle"></i> Submit Registration
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CONFIRMATION SLIP -->
+    <div class="reg-confirmation reveal" id="regConfirmation">
+      <div style="text-align:center; margin-bottom:20px;"><img src="IMAGES/havenlogo.jpeg" alt="Haven of Hope Foundation Logo" style="width:80px; height:80px; border-radius:50%; object-fit:cover;"></div>
+      <div class="big-icon">🎉</div>
+      <h2>Registration Submitted Successfully!</h2>
+      <p>Thank you for registering a child with Haven of Hope Foundation Uganda.</p>
+      <p>Our team will review the registration and contact you within <strong>3–5 business days</strong>.</p>
+      <div class="reg-number" id="regNumberDisplay">2026/HOHFU-CHILD/XXXX</div>
+      <p style="font-size:0.85rem;margin-top:5px;opacity:0.8;">Please save this registration number for reference</p>
+      <button onclick="window.print()" class="btn btn-secondary" style="margin-top:20px;"><i class="fas fa-print"></i> Print Registration Slip</button>
+      <button onclick="location.href='index.html'" class="btn" style="margin-top:20px;margin-left:10px;background:white;color:var(--green-dark);"><i class="fas fa-home"></i> Back to Home</button>
+
+      <div class="print-slip" id="regSlip">
+        <div class="slip-header">
+          <div style="text-align:center; margin-bottom:16px; padding-top:10px;">
+            <img src="IMAGES/havenlogo.jpeg" alt="Haven of Hope Foundation Logo" style="width:80px; height:80px; border-radius:50%; object-fit:cover; box-shadow: 0 2px 8px rgba(0,0,0,0.1); display:inline-block;">
+          </div>
+          <h3 style="text-align:center; margin:10px 0 4px 0; font-size:1.1rem;">HAVEN OF HOPE FOUNDATION UGANDA</h3>
+          <p style="font-size:0.8rem;color:#888;text-align:center;margin:3px 0;">Caring Today, Empowering Tomorrow</p>
+          <p style="font-size:0.75rem;color:#888;text-align:center;margin:3px 0;">Tel: +256 742-792-518 / +256 789-149-250 / +256 752-064-779 / +256 774-592-855</p>
+          <p style="font-size:0.75rem;color:#888;text-align:center;margin:3px 0 12px 0;">Email: havenhopefoundation22@gmail.com</p>
+          <hr style="border:none;border-top:2px solid #ddd;margin:10px 0;"/>
+          <p style="text-align:center; font-size:0.95rem; font-weight:700; color:var(--green-dark); margin:10px 0;"><strong>CHILD REGISTRATION CONFIRMATION SLIP</strong></p>
+          <hr style="border:none;border-top:2px solid #ddd;margin:10px 0 15px 0;"/>
+        </div>
+        <div class="slip-row"><span class="slip-label">Registration Number:</span><span class="slip-value" id="slip_regnum">—</span></div>
+        <div class="slip-row"><span class="slip-label">Date of Registration:</span><span class="slip-value" id="slip_date">—</span></div>
+        <div class="slip-row"><span class="slip-label">Child's Full Name:</span><span class="slip-value" id="slip_childname">—</span></div>
+        <div class="slip-row"><span class="slip-label">Date of Birth:</span><span class="slip-value" id="slip_dob">—</span></div>
+        <div class="slip-row"><span class="slip-label">Gender:</span><span class="slip-value" id="slip_gender">—</span></div>
+        <div class="slip-row"><span class="slip-label">Parent/Guardian:</span><span class="slip-value" id="slip_parent">—</span></div>
+        <div class="slip-row"><span class="slip-label">Parent Phone:</span><span class="slip-value" id="slip_phone">—</span></div>
+        <div class="slip-row"><span class="slip-label">Programs Enrolled:</span><span class="slip-value" id="slip_programs">—</span></div>
+        <div class="slip-row"><span class="slip-label">Status:</span><span class="slip-value"><span class="badge badge-orange">Pending Review</span></span></div>
+        <div style="display:flex;justify-content:space-between;margin-top:25px;padding-top:15px;border-top:1px solid #ddd;font-size:0.8rem;">
+          <div><div style="border-top:1px solid #333;margin-top:30px;padding-top:5px;width:140px;">Parent/Guardian Signature</div></div>
+          <div style="text-align:center;"><p style="color:var(--green);font-size:1.2rem;"> OFFICIAL STAMP</p></div>
+          <div><div style="border-top:1px solid #333;margin-top:30px;padding-top:5px;width:140px;">Official Use Only</div></div>
+        </div>
+        <p style="text-align:center;margin-top:15px;font-size:0.72rem;color:#aaa;">THIS INFORMATION WILL BE KEPT CONFIDENTIAL</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- INFO SECTION -->
+<section style="padding:70px 0;background:var(--light-gray);">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;" class="reveal">
+      <div>
+        <h2 style="color:var(--green-dark);margin-bottom:16px;">What Happens After Registration?</h2>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;align-items:flex-start;gap:14px;">
+            <div style="width:36px;height:36px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;flex-shrink:0;">1</div>
+            <div><strong style="color:var(--green-dark);">Review &amp; Verification</strong><p style="color:#666;font-size:0.88rem;margin-top:3px;">Our team reviews the submitted registration within 3–5 business days.</p></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:14px;">
+            <div style="width:36px;height:36px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;flex-shrink:0;">2</div>
+            <div><strong style="color:var(--red-dark);">Contact &amp; Assessment</strong><p style="color:#666;font-size:0.88rem;margin-top:3px;">We contact the parent/guardian to schedule an initial in-person assessment.</p></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:14px;">
+            <div style="width:36px;height:36px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;flex-shrink:0;">3</div>
+            <div><strong style="color:var(--green-dark);">Enrollment &amp; Assignment</strong><p style="color:#666;font-size:0.88rem;margin-top:3px;">The child is formally enrolled and assigned to appropriate programs.</p></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:14px;">
+            <div style="width:36px;height:36px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;flex-shrink:0;">4</div>
+            <div><strong style="color:var(--red-dark);">Ongoing Support Begins</strong><p style="color:#666;font-size:0.88rem;margin-top:3px;">The child begins receiving care, education support and program benefits.</p></div>
+          </div>
+        </div>
+      </div>
+      <div style="background:white;border-radius:12px;padding:30px;box-shadow:var(--shadow);">
+        <h3 style="color:var(--red-dark);margin-bottom:16px;"><i class="fas fa-info-circle"></i> Before You Register</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;">
+          <li style="display:flex;align-items:flex-start;gap:10px;color:#555;font-size:0.9rem;"><i class="fas fa-check" style="color:var(--green);margin-top:2px;flex-shrink:0;"></i> Registration is completely free of charge.</li>
+          <li style="display:flex;align-items:flex-start;gap:10px;color:#555;font-size:0.9rem;"><i class="fas fa-check" style="color:var(--green);margin-top:2px;flex-shrink:0;"></i> The child must be vulnerable or in need of support.</li>
+          <li style="display:flex;align-items:flex-start;gap:10px;color:#555;font-size:0.9rem;"><i class="fas fa-check" style="color:var(--green);margin-top:2px;flex-shrink:0;"></i> A parent or legal guardian must complete the form.</li>
+          <li style="display:flex;align-items:flex-start;gap:10px;color:#555;font-size:0.9rem;"><i class="fas fa-check" style="color:var(--green);margin-top:2px;flex-shrink:0;"></i> All information provided is kept strictly confidential.</li>
+          <li style="display:flex;align-items:flex-start;gap:10px;color:#555;font-size:0.9rem;"><i class="fas fa-check" style="color:var(--green);margin-top:2px;flex-shrink:0;"></i> An in-person visit may be required for full enrollment.</li>
+          <li style="display:flex;align-items:flex-start;gap:10px;color:#555;font-size:0.9rem;"><i class="fas fa-check" style="color:var(--green);margin-top:2px;flex-shrink:0;"></i> Contact us if you need help completing the form.</li>
+        </ul>
+        <div style="margin-top:20px;padding:14px;background:var(--light-gray);border-radius:8px;">
+          <p style="font-size:0.85rem;color:#555;"><strong>Need help?</strong> Call us: <a href="tel:+256742792518" style="color:var(--green);">+256 742-792-518/+256 752064779</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-top">
+          <div class="footer-logo">
+            <img src="IMAGES/havenlogo.jpeg" alt="Haven of Hope Foundation Logo">
+          </div>
+          <div class="footer-brand-copy">
+            <h3>Haven of Hope Foundation</h3>
+            <p class="footer-motto">Caring Today, Empowering Tomorrow</p>
+          </div>
+        </div>
+        <p>Supporting vulnerable children and communities through shelter, healthcare, education and social development.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="about.html"><i class="fas fa-chevron-right"></i> About</a></li>
+          <li><a href="programs.html"><i class="fas fa-chevron-right"></i> Programs</a></li>
+          <li><a href="register-child.html"><i class="fas fa-chevron-right"></i> Register a Child</a></li>
+          <li><a href="donate.html"><i class="fas fa-chevron-right"></i> Donate</a></li>
+          <li><a href="testimonials.html"><i class="fas fa-chevron-right"></i> Testimonials</a></li>
+          <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-programs">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="programs.html"><i class="fas fa-home"></i> Shelter</a></li>
+          <li><a href="programs.html"><i class="fas fa-heartbeat"></i> Healthcare</a></li>
+          <li><a href="programs.html"><i class="fas fa-utensils"></i> Nutrition</a></li>
+          <li><a href="programs.html"><i class="fas fa-book-open"></i> Education</a></li>
+          <li><a href="programs.html"><i class="fas fa-hands-helping"></i> Social Development</a></li>
+          <li><a href="programs.html"><i class="fas fa-globe-africa"></i> Nakivale Outreach</a></li>
+        </ul>
+      </div>
+      <div class="footer-developer-contact">
+        <h4>Developed By:</h4>
+        <div class="profile-card profile-card-developer">
+          <div class="footer-initials">KU</div>
+          <div class="profile-info">
+            <strong>Kamusa Usama</strong>
+            <span>IT Professional</span>
+            <a href="https://wa.me/256752064779" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            <a href="tel:+256752064779"><i class="fas fa-phone"></i> +256 752 064 779</a>
+            <a href="mailto:usamakamusa@gmail.com"><i class="fas fa-envelope"></i> usamakamusa@gmail.com</a>
+          </div>
+        </div>
+        <div class="footer-channels">
+          <span>Our Channels</span>
+          <div class="channel-icons">
+            <a href="#" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i></a>
+            <a href="#" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="X" target="_blank" rel="noopener noreferrer"><i class="fab fa-x"></i></a>
+            <a href="#" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <span>&copy; 2026 Haven of Hope Foundation Uganda. All rights reserved.</span>
+      <span>Designed & Built by Kamusa Usama</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+let currentStep = 1;
+const totalSteps = 7;
+
+// Auto-calculate age from DOB
+document.getElementById('c_dob').addEventListener('change', function () {
+  const dob = new Date(this.value);
+  const today = new Date();
+  let age = today.getFullYear() - dob.getFullYear();
+  const m = today.getMonth() - dob.getMonth();
+  if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+  document.getElementById('c_age').value = age >= 0 ? age : '';
+});
+
+// Set today's date as default for declaration date
+document.getElementById('decl_date').value = new Date().toISOString().split('T')[0];
+
+function updateStepIndicators(step) {
+  for (let i = 1; i <= totalSteps; i++) {
+    const ind = document.getElementById('step-ind-' + i);
+    ind.classList.remove('active', 'done');
+    if (i < step) ind.classList.add('done');
+    else if (i === step) ind.classList.add('active');
+  }
+  for (let i = 1; i <= totalSteps - 1; i++) {
+    const conn = document.getElementById('conn-' + i);
+    if (conn) conn.classList.toggle('done', i < step);
+  }
+}
+
+function nextStep(from) {
+  if (!validateStep(from)) return;
+  document.getElementById('step-' + from).classList.remove('active');
+  document.getElementById('step-' + (from + 1)).classList.add('active');
+  currentStep = from + 1;
+  updateStepIndicators(currentStep);
+  document.querySelector('.form-body').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function prevStep(from) {
+  document.getElementById('step-' + from).classList.remove('active');
+  document.getElementById('step-' + (from - 1)).classList.add('active');
+  currentStep = from - 1;
+  updateStepIndicators(currentStep);
+  document.querySelector('.form-body').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function validateStep(step) {
+  const required = document.querySelectorAll('#step-' + step + ' [required]');
+  let valid = true;
+  required.forEach(field => {
+    if (field.type === 'radio') {
+      const name = field.name;
+      const checked = document.querySelector(`input[name="${name}"]:checked`);
+      if (!checked) { valid = false; }
+    } else if (!field.value.trim()) {
+      field.style.borderColor = '#CC0000';
+      valid = false;
+    } else {
+      field.style.borderColor = '';
+    }
+  });
+  if (!valid) {
+    showAlert('Please fill in all required fields before proceeding.', 'error', 'formAlert');
+    document.getElementById('formAlert').scrollIntoView({behavior:'smooth', block:'center'});
+  } else {
+    document.getElementById('formAlert').classList.remove('show');
+  }
+  return valid;
+}
+/*
+function generateRegNumber() {
+  return 'HOH-CHILD-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random() * 9000) + 1000);
+   
+}*/
+function generateRegNumber() {
+  const year = new Date().getFullYear();
+  let children = JSON.parse(localStorage.getItem('hoh_children') || '[]');
+  const nextNumber = String(children.length + 1).padStart(3, '0');
+  return `${year}/HOHFU-CHILD/${nextNumber}`;
+}
+
+function submitRegistration() {
+  if (!validateStep(7)) return;
+  if (!document.getElementById('decl_agree').checked) {
+    showAlert('Please check the declaration agreement box.', 'error', 'formAlert');
+    return;
+  }
+
+  const programs = [];
+  if (document.getElementById('p_education_prog').checked) programs.push('Education Support');
+  if (document.getElementById('p_health_prog').checked) programs.push('Health & Nutrition');
+  if (document.getElementById('p_recreation_prog').checked) programs.push('Recreation');
+  const otherProg = document.getElementById('p_other_prog_text').value;
+  if (document.getElementById('p_other_prog').checked && otherProg) programs.push(otherProg);
+
+  const genderRadio = document.querySelector('input[name="c_gender"]:checked');
+
+  const record = {
+    id: generateRegNumber(),
+    type: 'child_registration',
+    child_name: document.getElementById('c_fullname').value,
+    dob: document.getElementById('c_dob').value,
+    age: document.getElementById('c_age').value,
+    gender: genderRadio ? genderRadio.value : '',
+    place_birth: document.getElementById('c_place_birth').value,
+    current_address: document.getElementById('c_current_address').value,
+    parent_name: document.getElementById('pg_fullname').value,
+    parent_relationship: document.getElementById('pg_relationship').value,
+    parent_phone: document.getElementById('pg_phone').value,
+    parent_email: document.getElementById('pg_email').value,
+    parent_address: document.getElementById('pg_address').value,
+    medical_conditions: document.getElementById('h_conditions').value,
+    allergies: document.getElementById('h_allergies').value,
+    vaccination: document.querySelector('input[name="h_vaccination"]:checked') ? document.querySelector('input[name="h_vaccination"]:checked').value : '',
+    medications: document.getElementById('h_medications').value,
+    school: document.getElementById('e_school').value,
+    class_level: document.getElementById('e_class').value,
+    special_needs: document.getElementById('e_special_needs').value,
+    programs: programs.join(', '),
+    ec1_name: document.getElementById('ec1_name').value,
+    ec1_relationship: document.getElementById('ec1_relationship').value,
+    ec1_phone: document.getElementById('ec1_phone').value,
+    ec2_name: document.getElementById('ec2_name').value,
+    ec2_phone: document.getElementById('ec2_phone').value,
+    notes: document.getElementById('additional_notes').value,
+    reg_date: new Date().toLocaleDateString(),
+    status: 'Pending'
+  };
+
+  let children = JSON.parse(localStorage.getItem('hoh_children') || '[]');
+  children.push(record);
+  localStorage.setItem('hoh_children', JSON.stringify(children));
+
+  // Update slip
+  document.getElementById('regNumberDisplay').textContent = record.id;
+  document.getElementById('slip_regnum').textContent = record.id;
+  document.getElementById('slip_date').textContent = record.reg_date;
+  document.getElementById('slip_childname').textContent = record.child_name;
+  document.getElementById('slip_dob').textContent = record.dob;
+  document.getElementById('slip_gender').textContent = record.gender;
+  document.getElementById('slip_parent').textContent = record.parent_name;
+  document.getElementById('slip_phone').textContent = record.parent_phone;
+  document.getElementById('slip_programs').textContent = record.programs || 'Not specified';
+
+  // Hide form, show confirmation
+  document.querySelector('.form-wrapper').style.display = 'none';
+  document.getElementById('regConfirmation').classList.add('show');
+  document.getElementById('regConfirmation').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
